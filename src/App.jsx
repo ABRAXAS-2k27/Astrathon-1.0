@@ -1,3 +1,4 @@
+import Navbar from "./components/Navbar"
 import SpaceBackground from "./components/SpaceBackground"
 
 function App() {
@@ -6,10 +7,10 @@ function App() {
       {/* Dynamic Galactic Cosmic Void Background */}
       <SpaceBackground />
 
-     
+      {/* Interstellar Navigation Hub */}
+      <Navbar />
 
       {/* Main Framework Content Sections */}
-      
     </div>
   )
 } 
