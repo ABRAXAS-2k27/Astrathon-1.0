@@ -1,1 +1,50 @@
 @import "tailwindcss";
+
+@theme {
+  /* Galactic Universe Theme - Starlight Blue and Supernova Pink */
+  --color-space-black: #030308;
+  --color-starlight-blue: #00d2ff;
+  --color-supernova-pink: #ff007f;
+  --color-nebula-purple: #4d0099;
+
+  /* Custom Interstellar Nav-Beacon Animations */
+  --animate-pulsing-gradient-text: pulsing-gradient-text 6s ease-in-out infinite;
+  --animate-chevron-ripple: chevron-ripple 1.6s ease-out infinite;
+
+  /* Text color shift animation cycle */
+  @keyframes pulsing-gradient-text {
+    0%, 100% { color: #00d2ff; } /* Starlight Blue */
+    50% { color: #ff007f; }    /* Supernova Pink */
+  }
+
+  /* Descending ghost chevron ripple animation */
+  @keyframes chevron-ripple {
+    0% { transform: translateY(0); opacity: 0; scale: 0.9; }
+    20% { opacity: 0.7; }
+    100% { transform: translateY(18px); opacity: 0; scale: 1.1; }
+  }
+}
+
+/* Global Framework Setup */
+body {
+  background-color: var(--color-space-black);
+  color: #ffffff;
+  overflow-x: hidden;
+  font-family: 'Rajdhani', 'Orbitron', sans-serif;
+}
+/* Custom Interstellar Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-space-black);
+}
+::-webkit-scrollbar-thumb {
+  background: #110022;
+  border: 1px solid var(--color-starlight-blue);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-starlight-blue);
+  box-shadow: var(--shadow-star-glow);
+}
