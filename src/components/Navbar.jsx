@@ -34,7 +34,7 @@ export default function Navbar() {
             <Globe2 className="w-3.5 h-3.5 text-starlight-blue animate-pulse" />
           </div>
           <span className="font-[Orbitron] font-black tracking-widest text-sm text-white uppercase select-none">
-            VISHAL<span className="text-starlight-blue">_BAGHEL</span>
+            TEAM<span className="text-starlight-blue"> ABRAXAS</span>
           </span>
         </a>
 
@@ -52,11 +52,7 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* Right System Signal Node */}
-        <div className="hidden sm:flex items-center gap-2 text-[10px] font-mono tracking-widest text-supernova-pink bg-supernova-pink/5 border border-supernova-pink/20 px-2.5 py-1 rounded-full uppercase animate-pulse">
-          <span className="w-1.5 h-1.5 rounded-full bg-supernova-pink animate-ping" />
-          Signal: Active
-        </div>
+        
       </div>
     </motion.nav>
   )

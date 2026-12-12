@@ -21,24 +21,7 @@ export default function SpaceBackground() {
     // 2. Cosmic Comets
     const comets = Array.from({ length: 2 }, () => ({ x: Math.random() * (canvas.width * 0.3), y: -50, vx: Math.random() * 2 + 3, vy: Math.random() * 2 + 2, length: 100 }))
 
-    // 3. Central System Planets
-    const planets = [
-      { radius: 95, speed: 0.007, angle: Math.random() * 10, size: 4, color: "#00d2ff", glow: "rgba(0, 210, 255, 0.4)", moons: [] },
-      { radius: 145, speed: 0.004, angle: Math.random() * 10, size: 6, color: "#ff007f", glow: "rgba(255, 0, 127, 0.4)", moons: [{ orbitRadius: 12, speed: 0.04, angle: 0, size: 1.5, color: "#ffffff" }] },
-      {
-        radius: 215,
-        speed: 0.0025,
-        angle: Math.random() * 10,
-        size: 8,
-        color: "#7a22ff",
-        glow: "rgba(122, 34, 255, 0.4)",
-        moons: [
-          { orbitRadius: 15, speed: 0.03, angle: 0, size: 2, color: "#a366ff" },
-          { orbitRadius: 22, speed: -0.02, angle: Math.PI, size: 1.2, color: "#ffffff" },
-        ],
-      },
-      { radius: 280, speed: 0.0018, angle: Math.random() * 10, size: 5, color: "#00ff41", glow: "rgba(0, 255, 65, 0.4)", moons: [] },
-    ]
+    
 
     // 4. Asteroid Field
     const asteroids = Array.from({ length: 80 }, () => ({ radius: Math.random() * 40 + 172, speed: Math.random() * 0.001 + 0.0006, angle: Math.random() * Math.PI * 2, size: Math.random() * 0.9 + 0.3, opacity: Math.random() * 0.4 + 0.1 }))
@@ -203,44 +186,8 @@ export default function SpaceBackground() {
       drawBlackHoleNode(bh1X, bh1Y, 1)
       drawBlackHoleNode(bh2X, bh2Y, -1)
 
-      // ---- 5. SUPERNOVA SHOCKWAVE FROM CORES ----
-      waveRadius += 1.2
-      waveAlpha -= 0.0018
-      if (waveAlpha <= 0) {
-        waveRadius = 25
-        waveAlpha = 0.35
-      }
-      ctx.beginPath()
-      ctx.arc(centerX, centerY, waveRadius, 0, Math.PI * 2)
-      ctx.strokeStyle = `rgba(0, 210, 255, ${waveAlpha})`
-      ctx.lineWidth = 1.5
-      ctx.stroke()
 
-      // ---- 6. SOLAR CORONA ----
-      solarCoronaAngle += 0.0012
-      ctx.save()
-      ctx.translate(centerX, centerY)
-      ctx.rotate(solarCoronaAngle)
-      for (let i = 0; i < 4; i++) {
-        ctx.beginPath()
-        ctx.ellipse(0, 0, 30 + i * 5, 22 + i * 3, (i * Math.PI) / 4, 0, Math.PI * 2)
-        ctx.strokeStyle = "rgba(255, 0, 127, 0.015)"
-        ctx.lineWidth = 4
-        ctx.stroke()
-      }
-      ctx.restore()
-
-      // ---- 7. PULSING CENTER SUN CORE ----
-      sunPulseRadius += 0.15 * sunPulseDir
-      if (sunPulseRadius > 50 || sunPulseRadius < 30) sunPulseDir *= -1
-
-      ctx.beginPath()
-      ctx.arc(centerX, centerY, 20, 0, Math.PI * 2)
-      ctx.fillStyle = "#ffffff"
-      ctx.shadowBlur = sunPulseRadius
-      ctx.shadowColor = "#00d2ff"
-      ctx.fill()
-      ctx.shadowBlur = 0
+     
 
       // ---- 8. ASTEROID BELT CORE ----
       asteroids.forEach(ast => {
@@ -254,38 +201,7 @@ export default function SpaceBackground() {
         ctx.fill()
       })
 
-      // ---- 9. PLANET LAYERS WITH SUB-MOONS ----
-      planets.forEach(planet => {
-        planet.angle += planet.speed
-
-        ctx.beginPath()
-        ctx.arc(centerX, centerY, planet.radius, 0, Math.PI * 2)
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.018)"
-        ctx.lineWidth = 1
-        ctx.stroke()
-
-        const planetX = centerX + Math.cos(planet.angle) * planet.radius
-        const planetY = centerY + Math.sin(planet.angle) * planet.radius
-
-        ctx.beginPath()
-        ctx.arc(planetX, planetY, planet.size, 0, Math.PI * 2)
-        ctx.fillStyle = planet.color
-        ctx.shadowBlur = 18
-        ctx.shadowColor = planet.glow
-        ctx.fill()
-        ctx.shadowBlur = 0
-
-        planet.moons.forEach(moon => {
-          moon.angle += moon.speed
-          const moonX = planetX + Math.cos(moon.angle) * moon.orbitRadius
-          const moonY = planetY + Math.sin(moon.angle) * moon.orbitRadius
-
-          ctx.beginPath()
-          ctx.arc(moonX, moonY, moon.size, 0, Math.PI * 2)
-          ctx.fillStyle = moon.color
-          ctx.fill()
-        })
-      })
+     
 
       // ---- 10. NEW FEATURE: MOUSE-INTERCEPTOR SPACESHIP TRACK ----
       const dxShip = mouseShip.targetX - mouseShip.x
