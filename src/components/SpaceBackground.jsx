@@ -32,12 +32,7 @@ export default function SpaceBackground() {
       { x: 0.85, y: 0.75, r: 230, color: "rgba(0, 210, 255, 0.03)" },
     ]
 
-    let solarCoronaAngle = 0
-    let sunPulseRadius = 25
-    let sunPulseDir = 1
-    let waveRadius = 0
-    let waveAlpha = 0.3
-
+    
     // 5. Trackers for Colliding Binary Black Holes
     let binaryAngle = 0
     const binarySpeed = 0.02
