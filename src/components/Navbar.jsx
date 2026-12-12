@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react"
-import { Shield, Database, Cpu, Mail, Globe2 } from "lucide-react"
+import  { useState, useEffect } from "react"
+import { Shield, Database, Cpu, Mail } from "lucide-react"
 import { motion } from "framer-motion"
 
 export default function Navbar() {
@@ -29,10 +29,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* UPDATED: Brand Logo renamed to your name with a premium star core design */}
         <a href="#hero" className="flex items-center gap-2.5 group">
-          <div className="w-7 h-7 rounded-full border border-starlight-blue/30 flex items-center justify-center relative shadow-[0_0_10px_rgba(0,210,255,0.2)]">
-            <div className="absolute inset-0.5 rounded-full border border-dashed border-supernova-pink/30 animate-spin" style={{ animationDuration: "20s" }} />
-            <Globe2 className="w-3.5 h-3.5 text-starlight-blue animate-pulse" />
-          </div>
+          
           <span className="font-[Orbitron] font-black tracking-widest text-sm text-white uppercase select-none">
             TEAM<span className="text-starlight-blue"> ABRAXAS</span>
           </span>
