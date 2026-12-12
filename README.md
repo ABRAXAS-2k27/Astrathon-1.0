@@ -1,16 +1,95 @@
-# React + Vite
+# Astrathon
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Astrathon is the official hackathon website for **ABRAXAS 2K27**. It provides an event-focused, space-themed interface built for participants, visitors, and organizers.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React
+- Vite
+- Tailwind CSS
+- Motion
+- Lucide React
+- ESLint
 
-## React Compiler
+## Folder Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```text
+Astrathon/
+├── public/
+│   └── AbraxasLogo.png        # Public image asset
+├── src/
+│   ├── assets/                # Images and media used in the app
+│   ├── components/            # Reusable React components
+│   │   ├── Navbar.jsx
+│   │   └── SpaceBackground.jsx
+│   ├── App.jsx                # Main application component
+│   ├── index.css              # Global styles
+│   └── main.jsx               # React application entry point
+├── eslint.config.js           # ESLint configuration
+├── index.html                 # HTML entry point
+├── package.json               # Dependencies and npm scripts
+├── vite.config.js             # Vite configuration
+└── README.md
+```
 
-## Expanding the ESLint configuration
+## Setup Instructions
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Follow these steps to run the project on a local machine.
+
+### 1. Prerequisites
+
+Install the following tools:
+
+- [Node.js](https://nodejs.org/) (LTS version recommended)
+- npm, included with Node.js
+- Git
+
+Verify the installations:
+
+```bash
+node --version
+npm --version
+git --version
+```
+
+### 2. Clone the Repository
+
+```bash
+git clone https://github.com/ABRAXAS-2k27/Astrathon-1.0.git
+cd Astrathon-1.0
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the Development Server
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in the terminal, usually `http://localhost:5173`.
+
+### 5. Available Commands
+
+```bash
+npm run dev      # Start the development server
+npm run build    # Create a production build in dist/
+npm run preview  # Preview the production build locally
+npm run lint     # Check the project for lint errors
+```
+
+## Team Development Workflow
+
+1. Pull the latest changes from the main branch.
+2. Create a separate branch for each feature or fix.
+3. Make and test your changes locally.
+4. Run `npm run lint` and `npm run build` before submitting.
+5. Commit your work and open a pull request.
+
+## Contributing
+
+Please keep components reusable, follow the existing folder structure, and place reusable UI in `src/components/` and reusable/static media in `src/assets/`.
