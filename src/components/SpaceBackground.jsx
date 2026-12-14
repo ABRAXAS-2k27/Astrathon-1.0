@@ -2,8 +2,6 @@ import { useEffect, useRef } from "react"
 
 export default function SpaceBackground({ active = true }) {
   const canvasRef = useRef(null)
-  const mouseShipRef = useRef(null)
-  const trackerActiveRef = useRef(active)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -142,17 +140,6 @@ export default function SpaceBackground({ active = true }) {
     let binaryAngle = 0
     const binarySpeed = 0.02
     const separationRadius = 35
-
-    // 6. NEW: User-Interactive Mouse Spaceship Physics Node
-    const mouseShip = {
-      x: window.innerWidth * 0.2,
-      y: window.scrollY + window.innerHeight * 0.5,
-      targetX: window.innerWidth * 0.2,
-      targetY: window.scrollY + window.innerHeight * 0.5,
-      speed: 0.05, // Smooth inertia vector movement speed
-      angle: 0,
-    }
-    mouseShipRef.current = mouseShip
 
     const animateUltimateUniverse = time => {
       const deltaSeconds = previousFrameTime
@@ -320,56 +307,6 @@ export default function SpaceBackground({ active = true }) {
 
      
 
-      // ---- 10. NEW FEATURE: MOUSE-INTERCEPTOR SPACESHIP TRACK ----
-      if (trackerActiveRef.current) {
-        const dxShip = mouseShip.targetX - mouseShip.x
-        const dyShip = mouseShip.targetY - mouseShip.y
-        const shipDist = Math.sqrt(dxShip * dxShip + dyShip * dyShip)
-
-        mouseShip.x += dxShip * mouseShip.speed
-        mouseShip.y += dyShip * mouseShip.speed
-
-        if (shipDist > 2) {
-          mouseShip.angle = Math.atan2(dyShip, dxShip)
-        }
-
-        ctx.save()
-        ctx.translate(mouseShip.x, mouseShip.y)
-        ctx.rotate(mouseShip.angle)
-
-        let jetFlare = ctx.createLinearGradient(-12, 0, -32, 0)
-        jetFlare.addColorStop(0, "rgba(255, 0, 127, 0.95)")
-        jetFlare.addColorStop(1, "rgba(77, 0, 153, 0)")
-        ctx.fillStyle = jetFlare
-        ctx.beginPath()
-        ctx.moveTo(-8, -2.5)
-        ctx.lineTo(-24 - Math.random() * 10, 0)
-        ctx.lineTo(-8, 2.5)
-        ctx.fill()
-
-        ctx.beginPath()
-        ctx.moveTo(14, 0)
-        ctx.lineTo(-9, -7)
-        ctx.lineTo(-5, 0)
-        ctx.lineTo(-9, 7)
-        ctx.closePath()
-
-        ctx.fillStyle = "#ffffff"
-        ctx.shadowBlur = 12
-        ctx.shadowColor = "#00d2ff"
-        ctx.fill()
-
-        ctx.beginPath()
-        ctx.moveTo(3, -1.5)
-        ctx.lineTo(7, 0)
-        ctx.lineTo(3, 1.5)
-        ctx.fillStyle = "#00d2ff"
-        ctx.fill()
-
-        ctx.restore()
-        ctx.shadowBlur = 0
-      }
-
       animationFrameId = requestAnimationFrame(animateUltimateUniverse)
     }
 
@@ -381,39 +318,8 @@ export default function SpaceBackground({ active = true }) {
       window.removeEventListener("pointerleave", resetPointerTarget)
       resizeObserver.disconnect()
       cancelAnimationFrame(animationFrameId)
-      mouseShipRef.current = null
     }
   }, [])
-
-  useEffect(() => {
-    trackerActiveRef.current = active
-
-    if (!active) return
-
-    let pointerX = window.innerWidth * 0.2
-    let pointerY = window.innerHeight * 0.5
-
-    const updateTargetPosition = () => {
-      if (!mouseShipRef.current) return
-      mouseShipRef.current.targetX = pointerX
-      mouseShipRef.current.targetY = pointerY + window.scrollY
-    }
-
-    const trackMousePosition = event => {
-      pointerX = event.clientX
-      pointerY = event.clientY
-      updateTargetPosition()
-    }
-
-    const trackScrollPosition = () => updateTargetPosition()
-
-    window.addEventListener("mousemove", trackMousePosition)
-    window.addEventListener("scroll", trackScrollPosition, { passive: true })
-    return () => {
-      window.removeEventListener("mousemove", trackMousePosition)
-      window.removeEventListener("scroll", trackScrollPosition)
-    }
-  }, [active])
 
   return <canvas ref={canvasRef} className="absolute top-0 left-0 block w-full pointer-events-none z-0" />
 }
