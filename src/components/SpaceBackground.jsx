@@ -11,38 +11,117 @@ export default function SpaceBackground({ active = true }) {
     let animationFrameId
     const root = canvas.parentElement
     let stars = []
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)")
+    let targetParallaxX = 0
+    let targetParallaxY = 0
+    let currentParallaxX = 0
+    let currentParallaxY = 0
+    let previousFrameTime = 0
+    const starCountForArea = area => Math.min(4200, Math.max(220, Math.round(2000 * area / (1920 * 1080))))
 
-    const createStar = y => ({
-      x: Math.random() * canvas.width,
-      y,
-      radius: Math.random() * 1.2 + 0.1,
-      opacity: Math.random() * 0.5 + 0.2,
-      speedY: Math.random() * 0.08 + 0.02,
-      twinkleSpeed: Math.random() * 0.04 + 0.008,
-      twinklePhase: Math.random() * Math.PI,
-    })
+    const createStar = (x, y) => {
+      const depthRoll = Math.random()
+      const depth = depthRoll < 0.7 ? 0 : depthRoll < 0.95 ? 1 : 2
+      const driftAngle = Math.random() * Math.PI * 2
+      const driftSpeed = depth === 0
+        ? 1 + Math.random()
+        : depth === 1
+          ? 7 + Math.random() * 6
+          : 18 + Math.random() * 12
+
+      const variation = Math.random()
+      const baseRadius = variation < 0.9
+        ? Math.random() * 0.45 + 0.4
+        : variation < 0.99
+          ? Math.random() * 0.3 + 0.85
+          : Math.random() * 0.3 + 1.15
+      const radius = baseRadius * (depth === 0 ? 0.82 : depth === 1 ? 1 : 1.2)
+      const opacity = depth === 0
+        ? 0.5 + Math.random() * 0.15
+        : depth === 1
+          ? 0.68 + Math.random() * 0.14
+          : 0.89 + Math.random() * 0.04
+      const shade = depth === 0
+        ? Math.round(210 + Math.random() * 45)
+        : depth === 1
+          ? Math.round(215 + Math.random() * 40)
+          : Math.round(235 + Math.random() * 20)
+      const twinkleAmplitude = depth === 0 ? 0.012 : depth === 1 ? 0.025 : 0.02
+      const twinkleSpeed = depth === 0
+        ? 0.006 + Math.random() * 0.014
+        : depth === 1
+          ? 0.012 + Math.random() * 0.03
+          : 0.018 + Math.random() * 0.035
+
+      return {
+        x,
+        y,
+        radius,
+        opacity,
+        shade,
+        depth,
+        parallaxStrength: depth === 0 ? 7 : depth === 1 ? 22 : 45,
+        velocityX: Math.cos(driftAngle) * driftSpeed,
+        velocityY: Math.sin(driftAngle) * driftSpeed,
+        driftPhase: Math.random() * Math.PI * 2,
+        driftPhaseSpeed: 0.15 + Math.random() * 0.45,
+        driftWobble: driftSpeed * (0.04 + Math.random() * 0.06),
+        twinkleSpeed,
+        twinkleAmplitude,
+        twinklePhase: Math.random() * Math.PI,
+      }
+    }
+
+    const generateStars = () => {
+      const count = starCountForArea(canvas.width * canvas.height)
+      const columns = Math.ceil(Math.sqrt(count * canvas.width / canvas.height))
+      const rows = Math.ceil(count / columns)
+      const cellWidth = canvas.width / columns
+      const cellHeight = canvas.height / rows
+      const nextStars = []
+
+      for (let index = 0; index < count; index++) {
+        const column = index % columns
+        const row = Math.floor(index / columns)
+        nextStars.push(createStar(
+          (column + 0.12 + Math.random() * 0.76) * cellWidth,
+          (row + 0.12 + Math.random() * 0.76) * cellHeight,
+        ))
+      }
+
+      for (let index = nextStars.length - 1; index > 0; index--) {
+        const swapIndex = Math.floor(Math.random() * (index + 1))
+        const currentStar = nextStars[index]
+        nextStars[index] = nextStars[swapIndex]
+        nextStars[swapIndex] = currentStar
+      }
+      stars = nextStars
+    }
 
     const resizeCanvas = () => {
-      const previousHeight = canvas.height
       canvas.width = window.innerWidth
       canvas.height = Math.max(window.innerHeight, root?.scrollHeight ?? document.documentElement.scrollHeight)
 
-      if (stars.length && canvas.height > previousHeight) {
-        const addedHeight = canvas.height - previousHeight
-        const addedStars = Math.ceil(150 * addedHeight / window.innerHeight)
-
-        for (let i = 0; i < addedStars; i++) {
-          stars.push(createStar(previousHeight + Math.random() * addedHeight))
-        }
-      }
+      generateStars()
     }
+
+    const updatePointerTarget = event => {
+      if (!finePointer.matches || reducedMotion.matches) return
+      targetParallaxX = ((event.clientX / window.innerWidth) - 0.5) * 2
+      targetParallaxY = ((event.clientY / window.innerHeight) - 0.5) * 2
+    }
+    const resetPointerTarget = () => {
+      targetParallaxX = 0
+      targetParallaxY = 0
+    }
+
     window.addEventListener("resize", resizeCanvas)
+    window.addEventListener("pointermove", updatePointerTarget, { passive: true })
+    window.addEventListener("pointerleave", resetPointerTarget)
     const resizeObserver = new ResizeObserver(resizeCanvas)
     if (root) resizeObserver.observe(root)
     resizeCanvas()
-
-    // 1. Starfield Setup with Dual Gravitational Mapping
-    stars = Array.from({ length: 150 }, () => createStar(Math.random() * canvas.height))
 
     // 2. Cosmic Comets
     const comets = Array.from({ length: 2 }, () => ({ x: Math.random() * (canvas.width * 0.3), y: -50, vx: Math.random() * 2 + 3, vy: Math.random() * 2 + 2, length: 100 }))
@@ -75,7 +154,16 @@ export default function SpaceBackground({ active = true }) {
     }
     mouseShipRef.current = mouseShip
 
-    const animateUltimateUniverse = () => {
+    const animateUltimateUniverse = time => {
+      const deltaSeconds = previousFrameTime
+        ? Math.min((time - previousFrameTime) / 1000, 0.05)
+        : 1 / 60
+      previousFrameTime = time
+      const movementScale = reducedMotion.matches ? 0.08 : 1
+      const parallaxScale = reducedMotion.matches || !finePointer.matches ? 0 : 1
+      currentParallaxX += (targetParallaxX * parallaxScale - currentParallaxX) * 0.055
+      currentParallaxY += (targetParallaxY * parallaxScale - currentParallaxY) * 0.055
+
       ctx.fillStyle = "#030308"
       ctx.fillRect(0, 0, canvas.width, canvas.height)
 
@@ -125,19 +213,32 @@ export default function SpaceBackground({ active = true }) {
           star.y += (dy2 / dist2) * pull
         }
 
-        star.y += star.speedY
+        star.driftPhase += star.driftPhaseSpeed * deltaSeconds
+        star.x += (star.velocityX + Math.cos(star.driftPhase) * star.driftWobble) * deltaSeconds * movementScale
+        star.y += (star.velocityY + Math.sin(star.driftPhase) * star.driftWobble) * deltaSeconds * movementScale
 
-        if (star.y > canvas.height || dist1 < 8 || dist2 < 8) {
+        if (dist1 < 8 || dist2 < 8) {
           star.x = Math.random() * canvas.width
           star.y = 0
         }
 
+        if (star.x < -star.radius) star.x += canvas.width + star.radius * 2
+        else if (star.x > canvas.width + star.radius) star.x -= canvas.width + star.radius * 2
+        if (star.y < -star.radius) star.y += canvas.height + star.radius * 2
+        else if (star.y > canvas.height + star.radius) star.y -= canvas.height + star.radius * 2
+
         star.twinklePhase += star.twinkleSpeed
-        const liveOpacity = star.opacity + Math.sin(star.twinklePhase) * 0.2
+        const liveOpacity = star.opacity + Math.sin(star.twinklePhase) * star.twinkleAmplitude
+        let drawX = star.x - currentParallaxX * star.parallaxStrength
+        let drawY = star.y - currentParallaxY * star.parallaxStrength
+        if (drawX < 0) drawX += canvas.width
+        else if (drawX > canvas.width) drawX -= canvas.width
+        if (drawY < 0) drawY += canvas.height
+        else if (drawY > canvas.height) drawY -= canvas.height
 
         ctx.beginPath()
-        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0.05, Math.min(1, liveOpacity))})`
+        ctx.arc(drawX, drawY, star.radius, 0, Math.PI * 2)
+        ctx.fillStyle = `rgba(${star.shade}, ${star.shade}, ${star.shade}, ${Math.max(0.3, Math.min(0.95, liveOpacity))})`
         ctx.fill()
       })
 
@@ -276,6 +377,8 @@ export default function SpaceBackground({ active = true }) {
 
     return () => {
       window.removeEventListener("resize", resizeCanvas)
+      window.removeEventListener("pointermove", updatePointerTarget)
+      window.removeEventListener("pointerleave", resetPointerTarget)
       resizeObserver.disconnect()
       cancelAnimationFrame(animationFrameId)
       mouseShipRef.current = null

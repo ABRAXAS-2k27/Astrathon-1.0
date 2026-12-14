@@ -1,7 +1,7 @@
 import { socials } from "@/config/site"
 
 /** Typed biography on the home screen — one array entry per rendered line. */
-export const heroLines = ["ASTRATHON", "Beyond the Bounds of Possibility"]
+export const heroLines = ["ASTRATHON 1.0", "Beyond the Bounds of Possibility"]
 
 export const heroLinks = [
   // Hidden for now — uncomment to bring DeadSide back.
