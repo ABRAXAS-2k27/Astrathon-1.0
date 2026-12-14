@@ -1,4 +1,4 @@
-import  { useState, useEffect } from "react"
+import { useState, useEffect } from "react"
 import { Shield, Database, Cpu, Mail } from "lucide-react"
 import { motion } from "framer-motion"
 
@@ -28,9 +28,8 @@ export default function Navbar() {
       className="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-transparent border-none">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* UPDATED: Brand Logo renamed to your name with a premium star core design */}
-        <a href="#hero" className="flex items-center gap-2.5 group">
-          
-          <span className="font-[Orbitron] font-black tracking-widest text-sm text-white uppercase select-none">
+        <a href="#hero" className="flex items-center gap-2.5 group ">
+          <span className=" font-black tracking-widest text-sm text-white uppercase select-none font-heading">
             TEAM<span className="text-starlight-blue"> ABRAXAS</span>
           </span>
         </a>
@@ -48,8 +47,6 @@ export default function Navbar() {
             </a>
           ))}
         </div>
-
-        
       </div>
     </motion.nav>
   )
