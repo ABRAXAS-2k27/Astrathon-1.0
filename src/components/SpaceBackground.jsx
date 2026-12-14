@@ -143,7 +143,7 @@ export default function SpaceBackground({ active = true }) {
     const binarySpeed = 0.02
     const separationRadius = 35
 
-    // 6. NEW: User-Interactive Mouse Spaceship Physics Node
+    // 6. User-Interactive Mouse Spaceship Physics Node
     const mouseShip = {
       x: window.innerWidth * 0.2,
       y: window.scrollY + window.innerHeight * 0.5,
@@ -229,8 +229,8 @@ export default function SpaceBackground({ active = true }) {
 
         star.twinklePhase += star.twinkleSpeed
         const liveOpacity = star.opacity + Math.sin(star.twinklePhase) * star.twinkleAmplitude
-        let drawX = star.x - currentParallaxX * star.parallaxStrength
-        let drawY = star.y - currentParallaxY * star.parallaxStrength
+        let drawX = star.x + currentParallaxX * star.parallaxStrength
+        let drawY = star.y + currentParallaxY * star.parallaxStrength
         if (drawX < 0) drawX += canvas.width
         else if (drawX > canvas.width) drawX -= canvas.width
         if (drawY < 0) drawY += canvas.height
