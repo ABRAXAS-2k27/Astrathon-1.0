@@ -16,6 +16,8 @@
 }
 
 @font-face {
+ 
+
   font-family: "Martian Mono Variable";
   font-style: normal;
   font-display: swap;
@@ -32,10 +34,38 @@
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
-  src: url("/fonts/noto-kufi-arabic-wght-normal.woff2") format("woff2-variations");
+  src: url("../public/fonts/noto-kufi-arabic-wght-normal.woff2") format("woff2-variations");
   unicode-range:
     U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E,
     U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+
+/* Global styles */
+html {
+  font-family: var(--font-body);
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+/* Buttons and form elements */
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-body);
 }
 
 .black-hole-screen {
@@ -62,6 +92,9 @@
 }
 @theme {
 
+  --font-body: "Geist Mono Variable", monospace;
+  --font-heading: "Martian Mono Variable", monospace;
+  --font-arabic: "Noto Kufi Arabic Variable", sans-serif;
 
   /* Galactic Universe Theme - Starlight Blue and Supernova Pink */
   --color-space-black: #030308;
@@ -70,13 +103,43 @@
   --color-nebula-purple: #4d0099;
 
   /* Custom Interstellar Nav-Beacon Animations */
-  --animate-pulsing-gradient-text: pulsing-gradient-text 6s ease-in-out infinite;
+  --animate-glitch-text: glitch-text 6s steps(1, end) infinite;
   --animate-chevron-ripple: chevron-ripple 1.6s ease-out infinite;
 
-  /* Text color shift animation cycle */
-  @keyframes pulsing-gradient-text {
-    0%, 100% { color: #00d2ff; } /* Starlight Blue */
-    50% { color: #ff007f; }    /* Supernova Pink */
+  /* Brief chromatic text glitches repeat every six seconds. */
+  @keyframes glitch-text {
+    0%, 88%, 100% {
+      text-shadow: none;
+      transform: translateX(0);
+    }
+    89% {
+      text-shadow: -2px 0 #00d2ff, 2px 0 #ff007f;
+      transform: translateX(-1px);
+    }
+    90% {
+      text-shadow: 2px 0 #00d2ff, -2px 0 #ff007f;
+      transform: translateX(1px);
+    }
+    91% {
+      text-shadow: -1px 0 #00d2ff, 1px 0 #ff007f;
+      transform: translateX(0);
+    }
+    92%, 94% {
+      text-shadow: none;
+      transform: translateX(0);
+    }
+    95% {
+      text-shadow: 1px 0 #00d2ff, -1px 0 #ff007f;
+      transform: translateX(1px);
+    }
+    96% {
+      text-shadow: -2px 0 #00d2ff, 2px 0 #ff007f;
+      transform: translateX(-1px);
+    }
+    97% {
+      text-shadow: none;
+      transform: translateX(0);
+    }
   }
 
   /* Descending ghost chevron ripple animation */
@@ -92,7 +155,6 @@ body {
   background-color: var(--color-space-black);
   color: #ffffff;
   overflow-x: hidden;
-  font-family: 'Rajdhani', 'Orbitron', sans-serif;
 }
 /* Custom Interstellar Scrollbar */
 ::-webkit-scrollbar {
@@ -109,4 +171,10 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-starlight-blue);
   box-shadow: var(--shadow-star-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-glitch-text {
+    animation: none;
+  }
 }
