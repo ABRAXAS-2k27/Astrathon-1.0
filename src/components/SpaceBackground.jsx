@@ -38,25 +38,37 @@ export default function SpaceBackground({ active = true }) {
           : Math.random() * 0.3 + 1.15
       const radius = baseRadius * (depth === 0 ? 0.82 : depth === 1 ? 1 : 1.2)
       const opacity = depth === 0
-        ? 0.36 + Math.random() * 0.1
+        ? 0.5 + Math.random() * 0.15
         : depth === 1
-          ? 0.56 + Math.random() * 0.1
-          : 0.76 + Math.random() * 0.1
+          ? 0.68 + Math.random() * 0.14
+          : 0.89 + Math.random() * 0.04
+      const shade = depth === 0
+        ? Math.round(210 + Math.random() * 45)
+        : depth === 1
+          ? Math.round(215 + Math.random() * 40)
+          : Math.round(235 + Math.random() * 20)
+      const twinkleAmplitude = depth === 0 ? 0.012 : depth === 1 ? 0.025 : 0.02
+      const twinkleSpeed = depth === 0
+        ? 0.006 + Math.random() * 0.014
+        : depth === 1
+          ? 0.012 + Math.random() * 0.03
+          : 0.018 + Math.random() * 0.035
 
       return {
         x,
         y,
         radius,
         opacity,
-        shade: Math.round(210 + Math.random() * 45),
+        shade,
         depth,
-        parallaxStrength: depth === 0 ? 5 : depth === 1 ? 16 : 36,
+        parallaxStrength: depth === 0 ? 7 : depth === 1 ? 22 : 45,
         velocityX: Math.cos(driftAngle) * driftSpeed,
         velocityY: Math.sin(driftAngle) * driftSpeed,
         driftPhase: Math.random() * Math.PI * 2,
         driftPhaseSpeed: 0.15 + Math.random() * 0.45,
         driftWobble: driftSpeed * (0.04 + Math.random() * 0.06),
-        twinkleSpeed: Math.random() * 0.04 + 0.008,
+        twinkleSpeed,
+        twinkleAmplitude,
         twinklePhase: Math.random() * Math.PI,
       }
     }
@@ -216,7 +228,7 @@ export default function SpaceBackground({ active = true }) {
         else if (star.y > canvas.height + star.radius) star.y -= canvas.height + star.radius * 2
 
         star.twinklePhase += star.twinkleSpeed
-        const liveOpacity = star.opacity + Math.sin(star.twinklePhase) * 0.025
+        const liveOpacity = star.opacity + Math.sin(star.twinklePhase) * star.twinkleAmplitude
         let drawX = star.x - currentParallaxX * star.parallaxStrength
         let drawY = star.y - currentParallaxY * star.parallaxStrength
         if (drawX < 0) drawX += canvas.width
@@ -226,7 +238,7 @@ export default function SpaceBackground({ active = true }) {
 
         ctx.beginPath()
         ctx.arc(drawX, drawY, star.radius, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(${star.shade}, ${star.shade}, ${star.shade}, ${Math.max(0.3, Math.min(0.9, liveOpacity))})`
+        ctx.fillStyle = `rgba(${star.shade}, ${star.shade}, ${star.shade}, ${Math.max(0.3, Math.min(0.95, liveOpacity))})`
         ctx.fill()
       })
 
