@@ -216,8 +216,8 @@ export default function SpaceBackground({ active = true }) {
 
         star.twinklePhase += star.twinkleSpeed
         const liveOpacity = star.opacity + Math.sin(star.twinklePhase) * star.twinkleAmplitude
-        let drawX = star.x - currentParallaxX * star.parallaxStrength
-        let drawY = star.y - currentParallaxY * star.parallaxStrength
+        let drawX = star.x + currentParallaxX * star.parallaxStrength
+        let drawY = star.y + currentParallaxY * star.parallaxStrength
         if (drawX < 0) drawX += canvas.width
         else if (drawX > canvas.width) drawX -= canvas.width
         if (drawY < 0) drawY += canvas.height
