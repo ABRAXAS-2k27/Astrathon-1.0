@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useIsCompact, usePrefersReducedMotion } from "@/hooks/useMediaQuery"
 import { createBlackHole } from "@/lib/blackhole"
-import { Fullscreen } from "lucide-react"
 
 export default function BlackHole({ onExplode }) {
   const canvasRef = useRef(null)

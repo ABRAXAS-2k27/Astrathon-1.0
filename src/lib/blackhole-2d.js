@@ -1,4 +1,3 @@
-
 /**
  * Canvas 2D fallback for browsers without WebGL.
  * Renders a Keplerian accretion disk, Doppler-shifted particles,
@@ -42,9 +41,8 @@ function createDiskParticle(inner, outer) {
 const projectY = (p, centerY) =>
   centerY + Math.sin(p.angle) * p.radius * 0.3 + p.verticalOffset;
 
-export function createBlackHole2D(canvas, size) {
+export function createBlackHole2D(canvas) {
   const ctx = canvas.getContext("2d");
-
   if (!ctx) throw new Error("BlackHole: 2D context unavailable");
 const center = REFERENCE_SIZE / 2
 const scale = 1
