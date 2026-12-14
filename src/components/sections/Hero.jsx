@@ -12,9 +12,9 @@ export function Hero({ active }) {
 
   return (
     <div className="h-screen w-screen flex justify-center items-center">
-      <div className="absolute bottom-content-y right-content-x space-y-0.5 font-normal text-fg sm:space-y-1">
+      <div className="absolute bottom-content-y right-content-x space-y-0.5 font-bold text-fg sm:space-y-1 font-silkscreen">
         {bio.map(line => (
-          <TypedText key={line.full} as="p" line={line} className="text-[0.72rem] leading-[1.25] sm:text-[clamp(0.6rem,1vw,0.9rem)] sm:leading-[1.2] animate-glitch-text" />
+          <TypedText key={line.full} as="p" line={line} className="text-[0.72rem] leading-[1.25] sm:text-[clamp(0.6rem,1vw,0.9rem)] sm:leading-[1.2] animate-glitch-text size-9" />
         ))}
       </div>
 
