@@ -12,7 +12,7 @@ export function Hero({ active }) {
 
   return (
     <div className="relative z-10 h-screen w-screen flex justify-center items-center">
-      <div className="flex w-full flex-col items-center text-center font-bold text-fg font-silkscreen">
+      <div className="flex w-full flex-col items-center text-center  text-fg font-silkscreen">
         {bio.map((line, index) => (
           <TypedText
             key={line.full}

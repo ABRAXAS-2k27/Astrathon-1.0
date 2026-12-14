@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { usePrefersReducedMotion } from "./useMediaQuery"
 
-const CHAR_MS = 24
+const CHAR_MS = 80
 const LINE_PAUSE_MS = 90
 
 /** A human doesn't type at a metronome: ±40% jitter per keystroke. */

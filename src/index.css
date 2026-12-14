@@ -115,22 +115,22 @@ select {
   --color-nebula-purple: #4d0099;
 
   /* Custom Interstellar Nav-Beacon Animations */
-  --animate-glitch-text: glitch-text 1.6s steps(1, end) infinite;
+  --animate-glitch-text: glitch-text 0.8s steps(1, end) infinite;
   --animate-chevron-ripple: chevron-ripple 1.6s ease-out infinite;
 
-  /* Brief chromatic text glitches repeat every 1.6 seconds. */
+  /* Brief chromatic text glitches repeat every 0.8 seconds. */
   @keyframes glitch-text {
-    0%, 74.9%, 79.5%, 100% {
+    0%, 74%, 84%, 100% {
       text-shadow: none;
       transform: translateX(0);
     }
     75% {
-      text-shadow: -3px 0 #00d2ff, 3px 0 #ff007f;
-      transform: translateX(-2px);
+      text-shadow: -1px 0 #00d2ff, 1px 0 #ff007f;
+      transform: translateX(-1px);
     }
-    77% {
-      text-shadow: 3px 0 #00d2ff, -3px 0 #ff007f;
-      transform: translateX(2px);
+    79% {
+      text-shadow: 1px 0 #00d2ff, -1px 0 #ff007f;
+      transform: translateX(1px);
     }
   }
 

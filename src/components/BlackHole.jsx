@@ -67,7 +67,7 @@ export default function BlackHole({ onExplode }) {
   useEffect(() => {
     if (!visible || exploding) return
 
-    const autoCollapseTimeout = setTimeout(handleExplode, 3500)
+    const autoCollapseTimeout = setTimeout(handleExplode, 2000)
     return () => clearTimeout(autoCollapseTimeout)
   }, [exploding, handleExplode, visible])
 
