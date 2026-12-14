@@ -1,6 +1,8 @@
 import Navbar from "./components/Navbar"
 import SpaceBackground from "./components/SpaceBackground"
 import  BlackHole  from "./components/BlackHole"
+import { Route, Routes } from "react-router"
+import Hero from "./components/sections/Hero"
 
 function App() {
   return (
@@ -9,11 +11,12 @@ function App() {
       <BlackHole />
       {/* Dynamic Galactic Cosmic Void Background */}
       <SpaceBackground />
-
       {/* Interstellar Navigation Hub */}
       <Navbar />
-
-      {/* Main Framework Content Sections */}
+      <Routes>
+        <Route path="/" element={<Hero />} />
+        {/* Main Framework Content Sections */}
+      </Routes>
     </div>
   )
 } 
