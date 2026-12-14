@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { useIsCompact, usePrefersReducedMotion } from "@/hooks/useMediaQuery"
 import { createBlackHole } from "@/lib/blackhole"
 import { Fullscreen } from "lucide-react"
@@ -49,7 +49,7 @@ export default function BlackHole({ onExplode }) {
     }
   }, [])
 
-  const handleExplode = () => {
+  const handleExplode = useCallback(() => {
     if (exploding || !visible) return
 
     setExploding(true)
@@ -62,7 +62,15 @@ export default function BlackHole({ onExplode }) {
     timeoutRef.current = setTimeout(() => {
       setVisible(false)
     }, 1100)
-  }
+  }, [exploding, onExplode, visible])
+
+  // Automatically collapse the black hole if it is not clicked.
+  useEffect(() => {
+    if (!visible || exploding) return
+
+    const autoCollapseTimeout = setTimeout(handleExplode, 3000)
+    return () => clearTimeout(autoCollapseTimeout)
+  }, [exploding, handleExplode, visible])
 
   if (!visible) return null
 
