@@ -1,7 +1,9 @@
 import { useEffect, useRef } from "react"
 
-export default function SpaceBackground() {
+export default function SpaceBackground({ active = true }) {
   const canvasRef = useRef(null)
+  const mouseShipRef = useRef(null)
+  const trackerActiveRef = useRef(active)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -47,12 +49,7 @@ export default function SpaceBackground() {
       speed: 0.05, // Smooth inertia vector movement speed
       angle: 0,
     }
-
-    const trackMousePosition = e => {
-      mouseShip.targetX = e.clientX
-      mouseShip.targetY = e.clientY
-    }
-    window.addEventListener("mousemove", trackMousePosition)
+    mouseShipRef.current = mouseShip
 
     const animateUltimateUniverse = () => {
       ctx.fillStyle = "#030308"
@@ -199,61 +196,59 @@ export default function SpaceBackground() {
      
 
       // ---- 10. NEW FEATURE: MOUSE-INTERCEPTOR SPACESHIP TRACK ----
-      const dxShip = mouseShip.targetX - mouseShip.x
-      const dyShip = mouseShip.targetY - mouseShip.y
-      const shipDist = Math.sqrt(dxShip * dxShip + dyShip * dyShip)
+      if (trackerActiveRef.current) {
+        const dxShip = mouseShip.targetX - mouseShip.x
+        const dyShip = mouseShip.targetY - mouseShip.y
+        const shipDist = Math.sqrt(dxShip * dxShip + dyShip * dyShip)
 
-      // Settle into orbit around the system core if mouse goes idle/offscreen
-      if (shipDist < 40) {
-        mouseShip.targetX = centerX + Math.cos(binaryAngle * 0.4) * 340
-        mouseShip.targetY = centerY + Math.sin(binaryAngle * 0.4) * 340
+        if (shipDist < 40) {
+          mouseShip.targetX = centerX + Math.cos(binaryAngle * 0.4) * 340
+          mouseShip.targetY = centerY + Math.sin(binaryAngle * 0.4) * 340
+        }
+
+        mouseShip.x += dxShip * mouseShip.speed
+        mouseShip.y += dyShip * mouseShip.speed
+
+        if (shipDist > 2) {
+          mouseShip.angle = Math.atan2(dyShip, dxShip)
+        }
+
+        ctx.save()
+        ctx.translate(mouseShip.x, mouseShip.y)
+        ctx.rotate(mouseShip.angle)
+
+        let jetFlare = ctx.createLinearGradient(-12, 0, -32, 0)
+        jetFlare.addColorStop(0, "rgba(255, 0, 127, 0.95)")
+        jetFlare.addColorStop(1, "rgba(77, 0, 153, 0)")
+        ctx.fillStyle = jetFlare
+        ctx.beginPath()
+        ctx.moveTo(-8, -2.5)
+        ctx.lineTo(-24 - Math.random() * 10, 0)
+        ctx.lineTo(-8, 2.5)
+        ctx.fill()
+
+        ctx.beginPath()
+        ctx.moveTo(14, 0)
+        ctx.lineTo(-9, -7)
+        ctx.lineTo(-5, 0)
+        ctx.lineTo(-9, 7)
+        ctx.closePath()
+
+        ctx.fillStyle = "#ffffff"
+        ctx.shadowBlur = 12
+        ctx.shadowColor = "#00d2ff"
+        ctx.fill()
+
+        ctx.beginPath()
+        ctx.moveTo(3, -1.5)
+        ctx.lineTo(7, 0)
+        ctx.lineTo(3, 1.5)
+        ctx.fillStyle = "#00d2ff"
+        ctx.fill()
+
+        ctx.restore()
+        ctx.shadowBlur = 0
       }
-
-      mouseShip.x += dxShip * mouseShip.speed
-      mouseShip.y += dyShip * mouseShip.speed
-
-      if (shipDist > 2) {
-        mouseShip.angle = Math.atan2(dyShip, dxShip)
-      }
-
-      ctx.save()
-      ctx.translate(mouseShip.x, mouseShip.y)
-      ctx.rotate(mouseShip.angle)
-
-      // Plasma Thruster Flame Flare
-      let jetFlare = ctx.createLinearGradient(-12, 0, -32, 0)
-      jetFlare.addColorStop(0, "rgba(255, 0, 127, 0.95)")
-      jetFlare.addColorStop(1, "rgba(77, 0, 153, 0)")
-      ctx.fillStyle = jetFlare
-      ctx.beginPath()
-      ctx.moveTo(-8, -2.5)
-      ctx.lineTo(-24 - Math.random() * 10, 0)
-      ctx.lineTo(-8, 2.5)
-      ctx.fill()
-
-      // Spaceship Hull Geometry (Arrow Fighter Profile)
-      ctx.beginPath()
-      ctx.moveTo(14, 0)
-      ctx.lineTo(-9, -7)
-      ctx.lineTo(-5, 0)
-      ctx.lineTo(-9, 7)
-      ctx.closePath()
-
-      ctx.fillStyle = "#ffffff"
-      ctx.shadowBlur = 12
-      ctx.shadowColor = "#00d2ff"
-      ctx.fill()
-
-      // Cockpit Glow Line
-      ctx.beginPath()
-      ctx.moveTo(3, -1.5)
-      ctx.lineTo(7, 0)
-      ctx.lineTo(3, 1.5)
-      ctx.fillStyle = "#00d2ff"
-      ctx.fill()
-
-      ctx.restore()
-      ctx.shadowBlur = 0
 
       animationFrameId = requestAnimationFrame(animateUltimateUniverse)
     }
@@ -262,10 +257,25 @@ export default function SpaceBackground() {
 
     return () => {
       window.removeEventListener("resize", resizeCanvas)
-      window.removeEventListener("mousemove", trackMousePosition)
       cancelAnimationFrame(animationFrameId)
+      mouseShipRef.current = null
     }
   }, [])
+
+  useEffect(() => {
+    trackerActiveRef.current = active
+
+    if (!active) return
+
+    const trackMousePosition = event => {
+      if (!mouseShipRef.current) return
+      mouseShipRef.current.targetX = event.clientX
+      mouseShipRef.current.targetY = event.clientY
+    }
+
+    window.addEventListener("mousemove", trackMousePosition)
+    return () => window.removeEventListener("mousemove", trackMousePosition)
+  }, [active])
 
   return <canvas ref={canvasRef} className="fixed inset-0 w-full h-full pointer-events-none z-0" />
 }

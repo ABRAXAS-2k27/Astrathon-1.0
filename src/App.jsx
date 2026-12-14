@@ -7,6 +7,7 @@ import {Hero} from "./components/sections/Hero"
 
 function App() {
   const [showRoutes, setShowRoutes] = useState(false)
+  const [cursorTrackerActive, setCursorTrackerActive] = useState(false)
   const revealTimeoutRef = useRef(null)
 
   useEffect(() => {
@@ -16,6 +17,7 @@ function App() {
   }, [])
 
   const handleExplode = () => {
+    setCursorTrackerActive(true)
     revealTimeoutRef.current = setTimeout(() => setShowRoutes(true), 500)
   }
 
@@ -24,7 +26,7 @@ function App() {
       {/* Dynamic Galactic Cosmic Void Background */}
       <BlackHole onExplode={handleExplode} />
       {/* Dynamic Galactic Cosmic Void Background */}
-      <SpaceBackground />
+      <SpaceBackground active={cursorTrackerActive} />
       {showRoutes && (
         <>
           {/* Interstellar Navigation Hub */}
