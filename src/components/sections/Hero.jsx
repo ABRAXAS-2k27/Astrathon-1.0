@@ -1,7 +1,7 @@
 function Hero() {
   return (
-    <div>
-      <h1 className="font-heading animate-glitch-text">ASTRATHON</h1>
+    <div id="home" className="w-screen h-screen flex flex-col justify-center items-center">
+      <h1 className="font-arabic animate-glitch-text">ASTRATHON</h1>
     </div>
   )
 }

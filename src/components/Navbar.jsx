@@ -28,7 +28,7 @@ export default function Navbar() {
       className="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-transparent border-none font-heading">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* UPDATED: Brand Logo renamed to your name with a premium star core design */}
-        <a href="#hero" className="flex items-center gap-2.5 group ">
+        <a href="#home" className="flex items-center gap-2.5 group ">
           <span
             className="inline-block font-black tracking-widest text-sm uppercase select-none font-heading animate-glitch-text"
             style={{ animationDelay: "0.75s" }}>
