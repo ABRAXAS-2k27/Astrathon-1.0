@@ -9,16 +9,40 @@ export default function SpaceBackground({ active = true }) {
     const canvas = canvasRef.current
     const ctx = canvas.getContext("2d")
     let animationFrameId
+    const root = canvas.parentElement
+    let stars = []
+
+    const createStar = y => ({
+      x: Math.random() * canvas.width,
+      y,
+      radius: Math.random() * 1.2 + 0.1,
+      opacity: Math.random() * 0.5 + 0.2,
+      speedY: Math.random() * 0.08 + 0.02,
+      twinkleSpeed: Math.random() * 0.04 + 0.008,
+      twinklePhase: Math.random() * Math.PI,
+    })
 
     const resizeCanvas = () => {
+      const previousHeight = canvas.height
       canvas.width = window.innerWidth
-      canvas.height = window.innerHeight
+      canvas.height = Math.max(window.innerHeight, root?.scrollHeight ?? document.documentElement.scrollHeight)
+
+      if (stars.length && canvas.height > previousHeight) {
+        const addedHeight = canvas.height - previousHeight
+        const addedStars = Math.ceil(150 * addedHeight / window.innerHeight)
+
+        for (let i = 0; i < addedStars; i++) {
+          stars.push(createStar(previousHeight + Math.random() * addedHeight))
+        }
+      }
     }
     window.addEventListener("resize", resizeCanvas)
+    const resizeObserver = new ResizeObserver(resizeCanvas)
+    if (root) resizeObserver.observe(root)
     resizeCanvas()
 
     // 1. Starfield Setup with Dual Gravitational Mapping
-    const stars = Array.from({ length: 150 }, () => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, radius: Math.random() * 1.2 + 0.1, opacity: Math.random() * 0.5 + 0.2, speedY: Math.random() * 0.08 + 0.02, twinkleSpeed: Math.random() * 0.04 + 0.008, twinklePhase: Math.random() * Math.PI }))
+    stars = Array.from({ length: 150 }, () => createStar(Math.random() * canvas.height))
 
     // 2. Cosmic Comets
     const comets = Array.from({ length: 2 }, () => ({ x: Math.random() * (canvas.width * 0.3), y: -50, vx: Math.random() * 2 + 3, vy: Math.random() * 2 + 2, length: 100 }))
@@ -43,9 +67,9 @@ export default function SpaceBackground({ active = true }) {
     // 6. NEW: User-Interactive Mouse Spaceship Physics Node
     const mouseShip = {
       x: window.innerWidth * 0.2,
-      y: window.innerHeight * 0.5,
+      y: window.scrollY + window.innerHeight * 0.5,
       targetX: window.innerWidth * 0.2,
-      targetY: window.innerHeight * 0.5,
+      targetY: window.scrollY + window.innerHeight * 0.5,
       speed: 0.05, // Smooth inertia vector movement speed
       angle: 0,
     }
@@ -201,11 +225,6 @@ export default function SpaceBackground({ active = true }) {
         const dyShip = mouseShip.targetY - mouseShip.y
         const shipDist = Math.sqrt(dxShip * dxShip + dyShip * dyShip)
 
-        if (shipDist < 40) {
-          mouseShip.targetX = centerX + Math.cos(binaryAngle * 0.4) * 340
-          mouseShip.targetY = centerY + Math.sin(binaryAngle * 0.4) * 340
-        }
-
         mouseShip.x += dxShip * mouseShip.speed
         mouseShip.y += dyShip * mouseShip.speed
 
@@ -257,6 +276,7 @@ export default function SpaceBackground({ active = true }) {
 
     return () => {
       window.removeEventListener("resize", resizeCanvas)
+      resizeObserver.disconnect()
       cancelAnimationFrame(animationFrameId)
       mouseShipRef.current = null
     }
@@ -267,15 +287,30 @@ export default function SpaceBackground({ active = true }) {
 
     if (!active) return
 
-    const trackMousePosition = event => {
+    let pointerX = window.innerWidth * 0.2
+    let pointerY = window.innerHeight * 0.5
+
+    const updateTargetPosition = () => {
       if (!mouseShipRef.current) return
-      mouseShipRef.current.targetX = event.clientX
-      mouseShipRef.current.targetY = event.clientY
+      mouseShipRef.current.targetX = pointerX
+      mouseShipRef.current.targetY = pointerY + window.scrollY
     }
 
+    const trackMousePosition = event => {
+      pointerX = event.clientX
+      pointerY = event.clientY
+      updateTargetPosition()
+    }
+
+    const trackScrollPosition = () => updateTargetPosition()
+
     window.addEventListener("mousemove", trackMousePosition)
-    return () => window.removeEventListener("mousemove", trackMousePosition)
+    window.addEventListener("scroll", trackScrollPosition, { passive: true })
+    return () => {
+      window.removeEventListener("mousemove", trackMousePosition)
+      window.removeEventListener("scroll", trackScrollPosition)
+    }
   }, [active])
 
-  return <canvas ref={canvasRef} className="fixed inset-0 w-full h-full pointer-events-none z-0" />
+  return <canvas ref={canvasRef} className="absolute top-0 left-0 block w-full pointer-events-none z-0" />
 }

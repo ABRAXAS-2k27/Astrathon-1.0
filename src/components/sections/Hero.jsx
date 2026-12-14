@@ -11,10 +11,17 @@ export function Hero({ active }) {
   if (!active) return null
 
   return (
-    <div className="h-screen w-screen flex justify-center items-center">
-      <div className="absolute bottom-content-y right-content-x space-y-0.5 font-bold text-fg sm:space-y-1 font-silkscreen">
-        {bio.map(line => (
-          <TypedText key={line.full} as="p" line={line} className="text-[0.72rem] leading-[1.25] sm:text-[clamp(0.6rem,1vw,0.9rem)] sm:leading-[1.2] animate-glitch-text size-9" />
+    <div className="relative z-10 h-screen w-screen flex justify-center items-center">
+      <div className="flex w-full flex-col items-center text-center font-bold text-fg font-silkscreen">
+        {bio.map((line, index) => (
+          <TypedText
+            key={line.full}
+            as="p"
+            line={line}
+            className={index === 0
+              ? "whitespace-nowrap text-4xl leading-none sm:text-6xl md:text-8xl animate-glitch-text"
+              : "mt-4 whitespace-nowrap text-[0.65rem] leading-tight sm:mt-5 sm:text-base md:text-xl animate-glitch-text"}
+          />
         ))}
       </div>
 
