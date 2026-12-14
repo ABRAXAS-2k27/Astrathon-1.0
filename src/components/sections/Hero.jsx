@@ -18,6 +18,7 @@ export function Hero({ active }) {
             key={line.full}
             as="p"
             line={line}
+            id="mainTag"
             className={index === 0
               ? "whitespace-nowrap text-4xl leading-none sm:text-6xl md:text-8xl animate-glitch-text"
               : "mt-4 whitespace-nowrap text-[0.65rem] leading-tight sm:mt-5 sm:text-base md:text-xl animate-glitch-text"}

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import { Shield, Database, Cpu, Mail } from "lucide-react"
+import { Sparkles, Calendar, Handshake, Award, MessageSquare } from "lucide-react"
 import { motion } from "framer-motion"
 
 export default function Navbar() {
@@ -14,11 +14,11 @@ export default function Navbar() {
   }, [])
 
   const links = [
-    { href: "#about", icon: Cpu, label: "About" },
-    { href: "#timeline", icon: Shield, label: "Timeline" },
-    { href: "#sponsors", icon: Database, label: "Sponsors" },
-    { href: "#prizes", icon: Mail, label: "Prizes" },
-    { href: "#contact", icon: Mail, label: "Contact" },
+    { href: "#about", icon: Sparkles, label: "About" },
+    { href: "#timeline", icon: Calendar, label: "Timeline" },
+    { href: "#sponsors", icon: Handshake, label: "Sponsors" },
+    { href: "#prizes", icon: Award, label: "Prizes" },
+    { href: "#faq", icon: MessageSquare, label: "FAQ" },
   ]
   return (
     <motion.nav
