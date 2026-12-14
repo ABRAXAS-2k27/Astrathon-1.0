@@ -14,9 +14,10 @@ export default function Navbar() {
   }, [])
 
   const links = [
-    { href: "#home", icon: Cpu, label: "Home" },
-    { href: "#schedule", icon: Shield, label: "Schedule" },
+    { href: "#about", icon: Cpu, label: "About" },
+    { href: "#timeline", icon: Shield, label: "Timeline" },
     { href: "#sponsors", icon: Database, label: "Sponsors" },
+    { href: "#prizes", icon: Mail, label: "Prizes" },
     { href: "#contact", icon: Mail, label: "Contact" },
   ]
   return (
@@ -29,9 +30,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* UPDATED: Brand Logo renamed to your name with a premium star core design */}
         <a href="#home" className="flex items-center gap-2.5 group ">
-          <span
-            className="inline-block font-black tracking-widest text-sm uppercase select-none font-heading animate-glitch-text"
-            style={{ animationDelay: "0.75s" }}>
+          <span className="inline-block font-black tracking-widest text-sm uppercase select-none font-heading animate-glitch-text" style={{ animationDelay: "0.75s" }}>
             TEAM<span> ABRAXAS</span>
           </span>
         </a>
@@ -45,13 +44,21 @@ export default function Navbar() {
               // Keeping background modifications localized strictly inside the target hover capsule pill box
               className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 border border-transparent hover:border-white/10 transition-all duration-300 ">
               <Icon className="w-3.5 h-3.5 text-gray-400 group-hover:text-starlight-blue transition-colors" />
-              <span
-                className="inline-block font-heading animate-glitch-text"
-                style={{ animationDelay: `${index * 1.5}s` }}>
+              <span className="inline-block font-heading animate-glitch-text" style={{ animationDelay: `${index * 1.5}s` }}>
                 {label}
               </span>
             </a>
           ))}
+          <a
+            href="#register"
+            // Keeping background modifications localized strictly inside the target hover capsule pill box
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 border hover:border-white/10 transition-all duration-300  ">
+            
+            <span className="inline-block font-heading animate-glitch-text" style={{ animationDelay: `${1 * 1.5}s` }}>
+              Register
+            </span>
+          </a>
+          
         </div>
       </div>
     </motion.nav>
