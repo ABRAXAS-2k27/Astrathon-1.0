@@ -15,6 +15,7 @@ function easeInOutCubic(t) {
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home")
+  const [isInUniverse, setIsInUniverse] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const scrollFrameRef = useRef(0)
   const mobileMenuButtonRef = useRef(null)
@@ -58,6 +59,16 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
+      const transition = document.getElementById("comet-transition")
+      if (transition) {
+        const rect = transition.getBoundingClientRect()
+        const scrollable = Math.max(1, transition.offsetHeight - window.innerHeight)
+        const progress = Math.min(1, Math.max(0, -rect.top / scrollable))
+        setIsInUniverse(progress > 0.04)
+      } else {
+        setIsInUniverse(window.scrollY > window.innerHeight * 0.9)
+      }
+
       const sections = ["mission", "tracks", "eligibility", "timeline", "sponsors", "prizes", "contact"]
       const current = sections
         .filter(id => document.getElementById(id)?.getBoundingClientRect().top <= window.innerHeight * 0.4)
@@ -66,12 +77,14 @@ export default function Navbar() {
     }
 
     window.addEventListener("scroll", handleScroll, { passive: true })
+    window.addEventListener("resize", handleScroll)
     window.addEventListener("wheel", cancelProgrammaticScroll, { passive: true })
     window.addEventListener("touchstart", cancelProgrammaticScroll, { passive: true })
     handleScroll()
 
     return () => {
       window.removeEventListener("scroll", handleScroll)
+      window.removeEventListener("resize", handleScroll)
       window.removeEventListener("wheel", cancelProgrammaticScroll)
       window.removeEventListener("touchstart", cancelProgrammaticScroll)
       cancelProgrammaticScroll()
@@ -89,7 +102,7 @@ export default function Navbar() {
     }
 
     const closeOnDesktopResize = () => {
-      if (window.innerWidth >= 1280) setMobileMenuOpen(false)
+      if (window.innerWidth >= 1024) setMobileMenuOpen(false)
     }
 
     window.addEventListener("keydown", closeOnEscape)
@@ -123,9 +136,9 @@ export default function Navbar() {
       initial={{ y: -70, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="fixed top-0 left-0 right-0 z-50 pointer-events-auto transition-all duration-300 bg-transparent border-none font-heading"
+      className={`pointer-events-auto fixed inset-x-0 top-0 z-50 font-heading transition-all duration-500 ${isInUniverse ? "pt-3" : "pt-0"}`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div className={`navbar-shell flex items-center justify-between ${isInUniverse ? "is-condensed mx-3 h-12 max-w-5xl rounded-full px-3 sm:mx-6 sm:px-5 lg:mx-auto" : "mx-auto h-16 max-w-7xl px-4 sm:px-6"}`}>
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, "#home")}
@@ -133,13 +146,13 @@ export default function Navbar() {
             activeSection === "home" ? "text-white" : "text-white/80 hover:text-white"
           }`}
         >
-          <span className="inline-block font-black tracking-widest text-xs sm:text-sm uppercase select-none font-heading animate-glitch-text" style={{ animationDelay: "0.75s" }}>
+          <span className={`inline-block select-none font-heading font-black uppercase tracking-widest transition-all duration-500 ${isInUniverse ? "text-[0.62rem] sm:text-xs" : "text-xs sm:text-sm"}`} style={{ animationDelay: "0.75s" }}>
             TEAM<span> ABRAXAS</span>
           </span>
         </a>
 
         {/* Desktop Stellar Menu Links */}
-        <div className="hidden xl:flex items-center gap-2 text-xs tracking-wider uppercase font-semibold">
+        <div className="hidden items-center gap-1 text-[0.62rem] font-semibold uppercase tracking-wider lg:flex xl:gap-1.5 xl:text-xs">
           {links.map(({ href, id, icon: Icon, label }, index) => {
             const isActive = activeSection === id
             return (
@@ -147,34 +160,26 @@ export default function Navbar() {
                 key={label}
                 href={href}
                 onClick={(e) => handleNavClick(e, href)}
-                className={`pointer-events-auto flex items-center gap-1.5 px-4 py-2 rounded-xl border transition-all duration-300 ${
+                aria-current={isActive ? "location" : undefined}
+                className={`pointer-events-auto flex items-center gap-1.5 rounded-xl border px-2.5 py-2 transition-all duration-300 xl:px-3 ${
                   isActive
                     ? "text-white bg-white/5 border-white/10"
                     : "text-gray-400 hover:text-white hover:bg-white/5 border-transparent hover:border-white/10"
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 transition-colors ${isActive ? "text-starlight-blue" : "text-gray-400 group-hover:text-starlight-blue"}`} />
+                <Icon className={`h-3.5 w-3.5 transition-colors ${isActive ? "text-starlight-blue" : "text-gray-400 group-hover:text-starlight-blue"}`} />
                 <span className="inline-block font-heading animate-glitch-text" style={{ animationDelay: `${index * 1.5}s` }}>
                   {label}
                 </span>
               </a>
             )
           })}
-          <a
-            href="#timeline"
-            onClick={(e) => handleNavClick(e, "#timeline")}
-            className="pointer-events-auto flex items-center gap-1.5 px-4 py-2 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 border border-transparent hover:border-white/10 transition-all duration-300"
-          >
-            <span className="inline-block font-heading animate-glitch-text" style={{ animationDelay: "1.5s" }}>
-              Key dates
-            </span>
-          </a>
         </div>
 
         <button
           ref={mobileMenuButtonRef}
           type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-white transition-colors hover:border-starlight-blue/50 hover:text-starlight-blue xl:hidden"
+          className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-white transition-colors hover:border-starlight-blue/50 hover:text-starlight-blue lg:hidden"
           aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-navigation"
@@ -190,7 +195,7 @@ export default function Navbar() {
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.18, ease: "easeOut" }}
-          className="absolute left-4 right-4 top-full mt-2 rounded-xl border border-white/10 bg-space-black/95 p-3 shadow-xl backdrop-blur-md xl:hidden"
+          className="absolute left-4 right-4 top-full mt-2 max-h-[calc(100svh-5rem)] overflow-y-auto rounded-xl border border-white/10 bg-space-black/95 p-3 shadow-xl backdrop-blur-md lg:hidden"
         >
           <div className="flex flex-col gap-1">
             {links.map(({ href, id, icon: Icon, label }) => {
@@ -212,16 +217,6 @@ export default function Navbar() {
                 </a>
               )
             })}
-            <a
-              href="#timeline"
-              onClick={event => {
-                handleNavClick(event, "#timeline")
-                setMobileMenuOpen(false)
-              }}
-              className="mt-1 flex min-h-11 items-center justify-center rounded-lg border border-starlight-blue/40 px-3 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-starlight-blue hover:text-space-black"
-            >
-              Key dates
-            </a>
           </div>
         </motion.div>
       )}
