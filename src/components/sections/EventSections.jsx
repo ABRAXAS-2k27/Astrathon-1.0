@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { ArrowDown, ArrowUpRight, Atom, Award, Mail, Orbit, Phone, Sparkles, Telescope, Users } from "lucide-react"
+import AbraxasLogo from "@/assets/brand-marks/AbraxasMark.png"
+import NimbusLogo from "@/assets/brand-marks/NimbusMark.png"
 import {
   contactSection,
   eligibilitySection,
@@ -10,6 +12,7 @@ import {
   prizeSection,
   sponsorBenefits,
   sponsorSection,
+  sponsorTiers,
   timelinePhases,
   timelineSection,
   tracks,
@@ -231,6 +234,19 @@ export function EventSections() {
             <p className="bg-space-black p-6 text-sm leading-7 text-white/70 sm:p-8">{sponsorSection.trackOffer}</p>
             <p className="bg-space-black p-6 text-sm leading-7 text-white/70 sm:p-8">{sponsorSection.prizeOffer}</p>
           </div>
+
+          <div className="mt-12">
+            <h3 className="font-heading text-xs uppercase tracking-[0.18em] text-white/45">Sponsorship tiers</h3>
+            <div className="mt-4 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-3">
+              {sponsorTiers.map((tier, index) => (
+                <article key={tier} className="bg-space-black p-6 sm:p-7">
+                  <span className="font-heading text-xs text-starlight-blue">0{index + 1} / PARTNERSHIP</span>
+                  <h4 className="mt-5 font-heading text-lg font-medium">{tier}</h4>
+                </article>
+              ))}
+            </div>
+            <p className="mt-4 text-sm leading-6 text-white/45">Contact the Astrathon team for package and contribution details.</p>
+          </div>
           <a href={`mailto:${contactSection.emails[0]}?subject=Astrathon%202027%20Sponsorship`} className="mt-8 inline-flex items-center gap-2 border border-starlight-blue/50 px-5 py-3 text-sm text-white transition-colors hover:bg-starlight-blue hover:text-space-black">
             {sponsorSection.linkLabel} <ArrowUpRight className="h-4 w-4" />
           </a>
@@ -298,9 +314,19 @@ export function EventSections() {
       </section>
 
       <footer className="border-t border-white/10 px-6 py-8 sm:px-10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 text-[0.65rem] uppercase tracking-[0.16em] text-white/40 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 text-[0.65rem] uppercase tracking-[0.16em] text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <span>ASTRATHON 2027 · NIT HAMIRPUR</span>
-          <span className="flex flex-wrap gap-x-5 gap-y-2"><span>NIT Hamirpur</span><span>Team Abraxas</span><span>Nimbus 2027</span></span>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <span>NIT Hamirpur</span>
+            <span className="inline-flex items-center gap-2">
+              <img src={AbraxasLogo} alt="Team Abraxas logo" className="h-9 w-9 object-contain" />
+              <span>Team Abraxas</span>
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <img src={NimbusLogo} alt="Nimbus logo" className="h-9 w-9 object-contain" />
+              <span>Nimbus 2027</span>
+            </span>
+          </div>
         </div>
       </footer>
     </div>

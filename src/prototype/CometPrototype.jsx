@@ -457,19 +457,32 @@ export function CometTransition({ hero, about, children }) {
 }
 
 export default function CometPrototype() {
+  const enterUniverse = () => {
+    const transition = document.getElementById("comet-transition")
+    const about = document.getElementById("about")
+    if (!transition && !about) return
+
+    const destination = about
+      ? about.getBoundingClientRect().top + window.scrollY
+      : transition.getBoundingClientRect().top + window.scrollY + transition.offsetHeight - window.innerHeight
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    window.scrollTo({ top: Math.max(0, destination), behavior: reduceMotion ? "auto" : "smooth" })
+  }
+
   return (
     <main className="comet-prototype">
       <section className="prototype-hero" aria-label="Astrathon 2027">
-        <div className="prototype-kicker">TEAM ABRAXAS · DEPARTMENT OF PHYSICS AND PHOTONIC SCIENCE</div>
+        <div className="prototype-kicker">TEAM ABRAXAS · NIT HAMIRPUR</div>
         <h1>ASTRATHON 2027</h1>
         <p>Beyond the Boundaries of Possibility</p>
-        <p className="prototype-format">A 24-Hour Physics Hackathon · Sponsorship Proposal</p>
-        <div className="prototype-scroll-mark"><span aria-hidden="true" />30-31 JANUARY 2027 · NIT HAMIRPUR · SCROLL TO DESCEND</div>
+        <button type="button" className="prototype-enter-button" onClick={enterUniverse}>
+          Scroll to enter the universe <span aria-hidden="true">↓</span>
+        </button>
       </section>
 
       <CometTransition />
 
-      <section className="prototype-arrival" aria-label="About Astrathon">
+      <section id="about" className="prototype-arrival" aria-label="About Astrathon">
         <div className="prototype-kicker">ABOUT ASTRATHON</div>
         <h2>PHYSICS, PUT TO WORK.</h2>
         <p className="prototype-description">Astrathon is a 24-hour physics-based hackathon by Team Abraxas, NIT Hamirpur. Students build working solutions to real-world problems rooted in physics.</p>

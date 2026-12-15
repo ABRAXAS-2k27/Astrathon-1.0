@@ -127,6 +127,10 @@ export const sponsorBenefits = [
   },
 ]
 
+// The sponsorship page in the source brief says to follow CSEC's structure.
+// Keep only its published sponsor categories here; no contribution amounts were provided.
+export const sponsorTiers = ["Gold Sponsor", "In-Kind Sponsor", "Media Partner"]
+
 export const prizeSection = {
   number: "06",
   kicker: "Prize categories",

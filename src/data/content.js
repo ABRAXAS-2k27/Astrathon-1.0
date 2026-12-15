@@ -3,14 +3,6 @@ import { socials } from "@/config/site"
 /** Typed cover copy on the home screen - one array entry per rendered line. */
 export const heroLines = ["ASTRATHON 2027", "Beyond the Boundaries of Possibility"]
 
-export const heroDetails = {
-  organizer: "Team Abraxas · Department of Physics and Photonic Science",
-  format: "A 24-Hour Physics Hackathon",
-  document: "Sponsorship Proposal",
-  dates: "30-31 January 2027",
-  location: "NIT Hamirpur",
-}
-
 export const heroLinks = [
   // Hidden for now — uncomment to bring DeadSide back.
   // {
@@ -26,6 +18,12 @@ export const about = {
   paragraphs: [
     "Team Abraxas is the departmental club of the Department of Physics and Photonic Science at NIT Hamirpur. We take physics beyond the classroom through workshops, hands-on projects, and technical events.",
     "We help students turn scientific ideas into real-world solutions. Astrathon brings that spirit to a 24-hour physics-based hackathon, where students build, learn, and share working projects.",
+  ],
+  activities: [
+    { title: "Workshops", description: "Explore physics beyond textbook theory." },
+    { title: "Hands-on projects", description: "Learn through real-world experimentation and computation." },
+    { title: "Technical events", description: "Share ideas, skills, and discoveries with the student community." },
+    { title: "Development and design", description: "Turn scientific ideas into working projects and prototypes." },
   ],
 }
 
