@@ -1,9 +1,15 @@
 import { useState, useEffect, useRef, useCallback } from "react"
 import { Sparkles, Orbit, Users, Calendar, Award, Mail, Menu, X } from "lucide-react"
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
+import { useLocation, useNavigate } from "react-router"
 
 function getSectionScrollTarget(id) {
   if (id === "home") return 0
+  if (id === "about") {
+    const transition = document.getElementById("comet-transition")
+    if (!transition) return null
+    return Math.max(0, transition.getBoundingClientRect().top + window.scrollY + transition.offsetHeight - window.innerHeight)
+  }
   const section = document.getElementById(id)
   if (!section) return null
   return Math.max(0, section.getBoundingClientRect().top + window.scrollY - 80)
@@ -14,11 +20,14 @@ function easeInOutCubic(t) {
 }
 
 export default function Navbar() {
+  const location = useLocation()
+  const navigate = useNavigate()
   const [activeSection, setActiveSection] = useState("home")
   const [isInUniverse, setIsInUniverse] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const scrollFrameRef = useRef(0)
   const mobileMenuButtonRef = useRef(null)
+  const initialHashHandledRef = useRef(false)
 
   const cancelProgrammaticScroll = useCallback(() => {
     if (scrollFrameRef.current) {
@@ -58,13 +67,25 @@ export default function Navbar() {
   }, [cancelProgrammaticScroll])
 
   useEffect(() => {
+    if (initialHashHandledRef.current) return
+    initialHashHandledRef.current = true
+
+    const sectionId = location.hash.slice(1)
+    if (!sectionId || sectionId === "home") return
+
+    const target = getSectionScrollTarget(sectionId)
+    if (target !== null) window.scrollTo({ top: target, behavior: "auto" })
+  }, [location.hash])
+
+  useEffect(() => {
     const handleScroll = () => {
+      let transitionProgress = 0
       const transition = document.getElementById("comet-transition")
       if (transition) {
         const rect = transition.getBoundingClientRect()
         const scrollable = Math.max(1, transition.offsetHeight - window.innerHeight)
-        const progress = Math.min(1, Math.max(0, -rect.top / scrollable))
-        setIsInUniverse(progress > 0.04)
+        transitionProgress = Math.min(1, Math.max(0, -rect.top / scrollable))
+        setIsInUniverse(transitionProgress > 0.04)
       } else {
         setIsInUniverse(window.scrollY > window.innerHeight * 0.9)
       }
@@ -73,7 +94,19 @@ export default function Navbar() {
       const current = sections
         .filter(id => document.getElementById(id)?.getBoundingClientRect().top <= window.innerHeight * 0.4)
         .pop()
-      setActiveSection(current ?? "home")
+      const activeSectionId = current ?? "home"
+      const urlSectionId = current ?? (transitionProgress >= 0.72 ? "about" : "home")
+
+      setActiveSection(activeSectionId)
+
+      const hash = `#${urlSectionId}`
+      if (window.location.hash !== hash) {
+        navigate({
+          pathname: location.pathname,
+          search: location.search,
+          hash,
+        }, { replace: true })
+      }
     }
 
     window.addEventListener("scroll", handleScroll, { passive: true })
@@ -89,7 +122,7 @@ export default function Navbar() {
       window.removeEventListener("touchstart", cancelProgrammaticScroll)
       cancelProgrammaticScroll()
     }
-  }, [cancelProgrammaticScroll])
+  }, [cancelProgrammaticScroll, location.pathname, location.search, navigate])
 
   useEffect(() => {
     if (!mobileMenuOpen) return

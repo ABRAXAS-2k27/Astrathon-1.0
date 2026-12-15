@@ -1,8 +1,9 @@
-import { heroLines, heroLinks } from "@/data/content"
+import { heroLinks } from "@/data/content"
 import AbraxasLogo from "@/assets/brand-marks/AbraxasMark.png"
 import NimbusLogo from "@/assets/brand-marks/NimbusMark.png"
 import { useTypingSequence } from "@/hooks/useTypingSequence"
-import { TypedLink, TypedText } from "./TypedText"
+import { HeroHeading } from "./HeroHeading"
+import { TypedLink } from "./TypedLink"
 
 const LINK_LABELS = heroLinks.map(link => link.label)
 
@@ -21,7 +22,6 @@ function scrollIntoUniverse() {
 }
 
 export function Hero({ active }) {
-  const bio = useTypingSequence(heroLines, active)
   const links = useTypingSequence(LINK_LABELS, active)
 
   if (!active) return null
@@ -35,19 +35,7 @@ export function Hero({ active }) {
           <img src={NimbusLogo} alt="Nimbus 2027 logo" className="h-8 w-8 object-contain sm:h-10 sm:w-10" />
         </div>
       </div>
-      <div className="flex w-full flex-col items-center px-4 text-center text-fg">
-        {bio.map((line, index) => (
-          <TypedText
-            key={line.full}
-            as="p"
-            line={line}
-            id="mainTag"
-            className={index === 0
-              ? "max-w-full text-[clamp(2rem,9vw,4rem)] leading-none sm:text-6xl md:text-8xl animate-glitch-text"
-              : "mt-4 max-w-full text-[clamp(0.65rem,3.8vw,1.25rem)] leading-tight sm:mt-5 sm:text-base md:text-xl animate-glitch-text"}
-          />
-        ))}
-      </div>
+      <HeroHeading />
 
       <button
         type="button"

@@ -1,8 +1,5 @@
 import { socials } from "@/config/site"
 
-/** Typed cover copy on the home screen - one array entry per rendered line. */
-export const heroLines = ["ASTRATHON 2027", "Beyond the Boundaries of Possibility"]
-
 export const heroLinks = [
   // Hidden for now — uncomment to bring DeadSide back.
   // {
