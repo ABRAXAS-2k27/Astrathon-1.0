@@ -211,9 +211,9 @@ function drawHorizonSweep(ctx, horizon, progress, intensity) {
 
 function drawStar(ctx, star, progress, travel, streakIntensity, peak, width, height, horizon, parallaxX, parallaxY) {
   const depthOffset = star.depth === 0 ? 6 : star.depth === 1 ? 14 : 26
-  const y = ((star.y + travel * star.layerSpeed - parallaxY * depthOffset) % height + height) % height
+  const y = ((star.y + travel * star.layerSpeed + parallaxY * depthOffset) % height + height) % height
   const xWobble = Math.sin(star.phase + progress * star.phaseRate) * (1.5 + peak * 5) * star.angle * 8
-  const x = ((star.x + xWobble - parallaxX * depthOffset) % width + width) % width
+  const x = ((star.x + xWobble + parallaxX * depthOffset) % width + width) % width
   const insideDisc = horizon?.visible && ((x - horizon.centerX) ** 2 + (y - horizon.centerY) ** 2 < horizon.radius ** 2)
   if (star.depth < 2 && insideDisc) return
 
