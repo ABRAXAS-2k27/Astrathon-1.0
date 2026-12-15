@@ -1,7 +1,15 @@
 import { socials } from "@/config/site"
 
-/** Typed biography on the home screen — one array entry per rendered line. */
-export const heroLines = ["ASTRATHON 1.0", "Beyond the Bounds of Possibility"]
+/** Typed cover copy on the home screen - one array entry per rendered line. */
+export const heroLines = ["ASTRATHON 2027", "Beyond the Boundaries of Possibility"]
+
+export const heroDetails = {
+  organizer: "Team Abraxas · Department of Physics and Photonic Science",
+  format: "A 24-Hour Physics Hackathon",
+  document: "Sponsorship Proposal",
+  dates: "30-31 January 2027",
+  location: "NIT Hamirpur",
+}
 
 export const heroLinks = [
   // Hidden for now — uncomment to bring DeadSide back.
@@ -13,12 +21,11 @@ export const heroLinks = [
 ]
 
 export const about = {
-  kicker: "01 // ABOUT US",
-  title: "ABRAXAS × ASTRATHON",
+  kicker: "TEAM ABRAXAS // NIT HAMIRPUR",
+  title: "ABOUT TEAM ABRAXAS",
   paragraphs: [
-    "Abraxas is the Engineering Physics club of NIT Hamirpur—a community of builders, physicists, and problem-solvers pushing beyond textbook theory into real-world experimentation and computation.",
-    "Astrathon is Abraxas's flagship hackathon built around the intersection of Physics × AI, where participants tackle challenges spanning scientific machine learning, simulations, astrophysics, quantum-inspired computing, and intelligent systems.",
-    "At its core, Astrathon brings together coders, researchers, and engineers for an intense sprint of first-principles thinking, rapid prototyping, and bold ideas without artificial boundaries.",
+    "Team Abraxas is the departmental club of the Department of Physics and Photonic Science at NIT Hamirpur. We take physics beyond the classroom through workshops, hands-on projects, and technical events.",
+    "We help students turn scientific ideas into real-world solutions. Astrathon brings that spirit to a 24-hour physics-based hackathon, where students build, learn, and share working projects.",
   ],
 }
 

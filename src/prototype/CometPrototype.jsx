@@ -459,19 +459,21 @@ export function CometTransition({ hero, about, children }) {
 export default function CometPrototype() {
   return (
     <main className="comet-prototype">
-      <section className="prototype-hero" aria-label="Mock hero preview">
-        <div className="prototype-kicker">ABRAXAS · ASTRATHON</div>
-        <h1>HERO PREVIEW</h1>
-        <p>A quiet threshold before the descent.</p>
-        <div className="prototype-scroll-mark" aria-hidden="true"><span />SCROLL TO DESCEND</div>
+      <section className="prototype-hero" aria-label="Astrathon 2027">
+        <div className="prototype-kicker">TEAM ABRAXAS · DEPARTMENT OF PHYSICS AND PHOTONIC SCIENCE</div>
+        <h1>ASTRATHON 2027</h1>
+        <p>Beyond the Boundaries of Possibility</p>
+        <p className="prototype-format">A 24-Hour Physics Hackathon · Sponsorship Proposal</p>
+        <div className="prototype-scroll-mark"><span aria-hidden="true" />30-31 JANUARY 2027 · NIT HAMIRPUR · SCROLL TO DESCEND</div>
       </section>
 
       <CometTransition />
 
-      <section className="prototype-arrival" aria-label="Arrival section">
-        <div className="prototype-kicker">END OF TRANSITION</div>
-        <h2>ABOUT ABRAXAS</h2>
-        <p>A placeholder for the next chapter.</p>
+      <section className="prototype-arrival" aria-label="About Astrathon">
+        <div className="prototype-kicker">ABOUT ASTRATHON</div>
+        <h2>PHYSICS, PUT TO WORK.</h2>
+        <p className="prototype-description">Astrathon is a 24-hour physics-based hackathon by Team Abraxas, NIT Hamirpur. Students build working solutions to real-world problems rooted in physics.</p>
+        <p className="prototype-description">Teams can use AI, software, hardware, simulations, or any other technology. Researchers, academic experts, and industry mentors guide the teams, and an expert jury judges the final demos.</p>
       </section>
     </main>
   )

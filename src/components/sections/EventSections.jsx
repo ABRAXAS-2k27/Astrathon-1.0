@@ -1,9 +1,15 @@
 import { useEffect, useRef, useState } from "react"
-import { ArrowDown, ArrowUpRight, Atom, Orbit, Sparkles, Telescope } from "lucide-react"
+import { ArrowDown, ArrowUpRight, Atom, Award, Mail, Orbit, Phone, Sparkles, Telescope, Users } from "lucide-react"
 import {
+  contactSection,
+  eligibilitySection,
+  eligiblePrograms,
+  expectedTurnout,
   mission,
-  participationSection,
-  participationSteps,
+  prizeCategories,
+  prizeSection,
+  sponsorBenefits,
+  sponsorSection,
   timelinePhases,
   timelineSection,
   tracks,
@@ -19,7 +25,7 @@ const trackIcons = {
 
 function SectionKicker({ children, number }) {
   return (
-    <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-starlight-blue">
+    <div className="flex items-center gap-3 font-heading text-xs uppercase tracking-[0.2em] text-starlight-blue">
       <span className="h-px w-8 bg-starlight-blue/70" />
       {number && <span>{number} /</span>}
       <span>{children}</span>
@@ -80,7 +86,7 @@ export function EventSections() {
               aria-hidden="true"
               className="relative w-[min(90%,30rem)] opacity-75 mix-blend-screen"
             />
-            <span className="absolute bottom-5 left-5 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-white/45">
+            <span className="absolute bottom-5 left-5 font-heading text-[0.65rem] uppercase tracking-[0.18em] text-white/45">
               {mission.imageCaption}
             </span>
           </div>
@@ -111,7 +117,7 @@ export function EventSections() {
                     selectedTrack === index ? "text-white" : "text-white/55 hover:text-white"
                   }`}
                 >
-                  <span className="font-mono text-xs text-starlight-blue/80">0{index + 1}</span>
+                  <span className="font-heading text-xs text-starlight-blue/80">0{index + 1}</span>
                   <span className="font-heading text-lg font-medium sm:text-2xl">{name}</span>
                   <ArrowUpRight className={`h-5 w-5 transition-transform ${selectedTrack === index ? "translate-x-1 text-starlight-blue" : ""}`} />
                 </button>
@@ -123,13 +129,18 @@ export function EventSections() {
                 <div className="flex h-12 w-12 items-center justify-center border border-starlight-blue/35 text-starlight-blue">
                   <ActiveTrackIcon className="h-6 w-6" />
                 </div>
-                <p className="mt-7 font-mono text-xs tracking-[0.18em] text-starlight-blue">0{selectedTrack + 1} / TRACK</p>
+                <p className="mt-7 font-heading text-xs tracking-[0.18em] text-starlight-blue">0{selectedTrack + 1} / TRACK</p>
                 <h3 className="mt-3 font-heading text-2xl font-semibold leading-snug">{activeTrack.name}</h3>
                 <p className="mt-4 text-sm leading-7 text-white/60">{activeTrack.focus}</p>
+                <p className="mt-5 border-l border-starlight-blue/50 pl-4 text-sm leading-6 text-white/45">
+                  <span className="font-heading text-[0.6rem] uppercase tracking-[0.15em] text-starlight-blue">Example</span>
+                  <br />
+                  {activeTrack.example}
+                </p>
               </div>
               <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/10 pt-5">
                 {activeTrack.tags.map(tag => (
-                  <span key={tag} className="font-mono text-[0.65rem] uppercase tracking-wider text-white/45">{tag}</span>
+                  <span key={tag} className="font-heading text-[0.65rem] uppercase tracking-wider text-white/45">{tag}</span>
                 ))}
               </div>
             </div>
@@ -137,26 +148,37 @@ export function EventSections() {
         </div>
       </section>
 
-      <section id="protocol" className="event-section-transition scroll-mt-24 border-t border-white/10 px-6 py-24 sm:px-10 md:py-32">
+      <section id="eligibility" className="event-section-transition scroll-mt-24 border-t border-white/10 px-6 py-24 sm:px-10 md:py-32">
         <div className="mx-auto max-w-7xl">
-          <SectionKicker number={participationSection.number}>{participationSection.kicker}</SectionKicker>
-          <div className="mt-6 grid gap-8 md:grid-cols-[1.25fr_0.75fr] md:items-end">
-            <h2 className="font-heading text-[clamp(2.2rem,6vw,5rem)] font-semibold leading-[1.08] tracking-tight">{participationSection.title}</h2>
-            <p className="max-w-lg pb-2 text-sm leading-7 text-white/60 sm:text-base">
-              {participationSection.intro}
-            </p>
+          <SectionKicker number={eligibilitySection.number}>{eligibilitySection.kicker}</SectionKicker>
+          <div className="mt-6 grid gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-end">
+            <h2 className="font-heading text-[clamp(2.2rem,6vw,5rem)] font-semibold leading-[1.08] tracking-tight">{eligibilitySection.title}</h2>
+            <div>
+              <p className="text-sm leading-7 text-white/60 sm:text-base">{eligibilitySection.intro}</p>
+              <p className="mt-3 font-heading text-sm text-starlight-blue">{eligibilitySection.registration}</p>
+            </div>
           </div>
-          <div className="mt-14 grid gap-px border border-white/10 bg-white/10 md:grid-cols-3">
-            {participationSteps.map(({ title, description }, index) => (
-              <article key={title} className="bg-space-black p-7 sm:p-9">
-                <span className="font-mono text-xs tracking-[0.18em] text-starlight-blue">0{index + 1} / {participationSection.stageLabel}</span>
-                <h3 className="mt-8 font-heading text-xl font-medium sm:text-2xl">{title}</h3>
-                <p className="mt-4 text-sm leading-7 text-white/55">{description}</p>
-              </article>
+
+          <div className="mt-10 flex flex-wrap gap-3">
+            {eligiblePrograms.map(program => (
+              <span key={program} className="border border-white/15 px-4 py-2 font-heading text-xs text-white/75">{program}</span>
             ))}
           </div>
-          <a href="#protocol" className="mt-8 inline-flex items-center gap-2 border border-starlight-blue/50 px-5 py-3 text-sm text-white transition-colors hover:bg-starlight-blue hover:text-space-black">
-            {participationSection.registerLabel} <ArrowUpRight className="h-4 w-4" />
+
+          <div className="mt-14">
+            <p className="mb-4 font-heading text-[0.65rem] uppercase tracking-[0.16em] text-white/40">Expected turnout</p>
+            <div className="grid gap-px border border-white/10 bg-white/10 sm:grid-cols-3">
+              {expectedTurnout.map(({ value, label }) => (
+                <article key={label} className="bg-space-black p-6 sm:p-8">
+                  <Users className="h-5 w-5 text-starlight-blue" aria-hidden="true" />
+                  <p className="mt-5 font-heading text-3xl font-semibold text-white sm:text-4xl">{value}</p>
+                  <p className="mt-2 text-xs uppercase tracking-[0.12em] text-white/45">{label}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+          <a href="#timeline" className="mt-8 inline-flex items-center gap-2 border border-starlight-blue/50 px-5 py-3 text-sm text-white transition-colors hover:bg-starlight-blue hover:text-space-black">
+            {eligibilitySection.linkLabel} <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>
       </section>
@@ -166,30 +188,121 @@ export function EventSections() {
           <SectionKicker number={timelineSection.number}>{timelineSection.kicker}</SectionKicker>
           <div className="mt-6 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <h2 className="font-heading text-[clamp(2.2rem,5vw,4.5rem)] font-semibold tracking-tight">{timelineSection.title}</h2>
-            <p className="max-w-sm text-sm leading-7 text-white/55">
-              {timelineSection.intro}
-            </p>
+            <p className="max-w-sm text-sm leading-7 text-white/55">{timelineSection.intro}</p>
           </div>
           <ol className="relative mt-14 space-y-0 before:absolute before:bottom-8 before:left-[1.15rem] before:top-8 before:w-px before:bg-starlight-blue/30 sm:before:left-[2.4rem]">
             {timelinePhases.map((phase, index) => (
-              <li key={phase.label} className="relative grid grid-cols-[2.5rem_1fr] gap-4 py-5 sm:grid-cols-[5rem_1fr] sm:gap-8">
-                <span className="z-10 flex h-9 w-9 items-center justify-center border border-starlight-blue/50 bg-space-black font-mono text-[0.6rem] text-starlight-blue sm:ml-2 sm:h-12 sm:w-12 sm:text-xs">
+              <li key={phase.date} className="relative grid grid-cols-[2.5rem_1fr] gap-4 py-5 sm:grid-cols-[5rem_1fr] sm:gap-8">
+                <span className="z-10 flex h-9 w-9 items-center justify-center border border-starlight-blue/50 bg-space-black font-heading text-[0.6rem] text-starlight-blue sm:ml-2 sm:h-12 sm:w-12 sm:text-xs">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <article className="border border-white/10 bg-white/[0.025] p-5 sm:p-7">
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-starlight-blue">
-                    <span>{phase.label}</span>
-                    <span className="border border-white/15 px-2 py-1 text-white/40">{timelineSection.statusLabel}</span>
-                  </div>
+                  <p className="font-heading text-[0.65rem] uppercase tracking-[0.14em] text-starlight-blue">{phase.date}</p>
                   <h3 className="mt-3 font-heading text-lg font-medium sm:text-xl">{phase.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-white/55">{phase.description}</p>
-                  <p className="mt-3 font-mono text-[0.65rem] leading-5 text-white/35">{phase.location}</p>
                 </article>
               </li>
             ))}
           </ol>
         </div>
       </section>
+
+      <section id="sponsors" className="event-section-transition scroll-mt-24 border-t border-white/10 px-6 py-24 sm:px-10 md:py-32">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <SectionKicker number={sponsorSection.number}>{sponsorSection.kicker}</SectionKicker>
+              <h2 className="mt-6 max-w-3xl font-heading text-[clamp(2rem,5vw,4.2rem)] font-semibold leading-tight tracking-tight">{sponsorSection.title}</h2>
+            </div>
+            <p className="max-w-md text-sm leading-7 text-white/55">{sponsorSection.intro}</p>
+          </div>
+
+          <div className="mt-12 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+            {sponsorBenefits.map(({ title, description }, index) => (
+              <article key={title} className="bg-space-black p-6 sm:p-8">
+                <span className="font-heading text-xs text-starlight-blue">0{index + 1} / BENEFIT</span>
+                <h3 className="mt-5 font-heading text-lg font-medium">{title}</h3>
+                <p className="mt-3 text-sm leading-7 text-white/55">{description}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-8 grid gap-px border border-starlight-blue/25 bg-starlight-blue/25 md:grid-cols-2">
+            <p className="bg-space-black p-6 text-sm leading-7 text-white/70 sm:p-8">{sponsorSection.trackOffer}</p>
+            <p className="bg-space-black p-6 text-sm leading-7 text-white/70 sm:p-8">{sponsorSection.prizeOffer}</p>
+          </div>
+          <a href={`mailto:${contactSection.emails[0]}?subject=Astrathon%202027%20Sponsorship`} className="mt-8 inline-flex items-center gap-2 border border-starlight-blue/50 px-5 py-3 text-sm text-white transition-colors hover:bg-starlight-blue hover:text-space-black">
+            {sponsorSection.linkLabel} <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </div>
+      </section>
+
+      <section id="prizes" className="event-section-transition scroll-mt-24 border-t border-white/10 px-6 py-24 sm:px-10 md:py-32">
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div>
+            <SectionKicker number={prizeSection.number}>{prizeSection.kicker}</SectionKicker>
+            <h2 className="mt-6 font-heading text-[clamp(2rem,5vw,4.2rem)] font-semibold leading-tight tracking-tight">{prizeSection.title}</h2>
+            <p className="mt-5 max-w-md text-sm leading-7 text-white/55">{prizeSection.intro}</p>
+            <div className="mt-8 flex items-center gap-3 border border-white/10 bg-white/[0.025] p-5 text-sm leading-6 text-white/60">
+              <Award className="h-5 w-5 shrink-0 text-starlight-blue" aria-hidden="true" />
+              Sponsor a prize category and put your brand on the award.
+            </div>
+          </div>
+          <ol className="border-t border-starlight-blue/50">
+            {prizeCategories.map((category, index) => (
+              <li key={category} className="grid grid-cols-[2.5rem_1fr] gap-3 border-b border-white/15 py-5 sm:grid-cols-[3.5rem_1fr] sm:gap-5 sm:py-6">
+                <span className="font-heading text-xs text-starlight-blue">{String(index + 1).padStart(2, "0")}</span>
+                <span className="text-sm leading-6 text-white/80 sm:text-base">{category}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="contact" className="event-section-transition scroll-mt-24 border-t border-white/10 px-6 py-24 sm:px-10 md:py-32">
+        <div className="mx-auto max-w-7xl">
+          <SectionKicker>{contactSection.kicker}</SectionKicker>
+          <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:gap-16">
+            <div>
+              <h2 className="max-w-3xl font-heading text-[clamp(2.2rem,6vw,5rem)] font-semibold leading-[1.08] tracking-tight">{contactSection.title}</h2>
+              <p className="mt-5 max-w-2xl text-sm leading-7 text-white/60 sm:text-base">{contactSection.intro}</p>
+              <div className="mt-8 flex flex-col items-start gap-3">
+                {contactSection.emails.map(email => (
+                  <a key={email} href={`mailto:${email}`} className="inline-flex items-center gap-3 text-sm text-starlight-blue transition-colors hover:text-white">
+                    <Mail className="h-4 w-4" aria-hidden="true" />{email}
+                  </a>
+                ))}
+                <a href={contactSection.website} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-2 border border-white/15 px-4 py-3 text-sm text-white/75 transition-colors hover:border-starlight-blue/50 hover:text-white">
+                  astrathon.vercel.app <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+
+            <div className="grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2">
+              {contactSection.coordinators.map(person => (
+                <article key={person.name} className="bg-space-black p-6">
+                  <p className="font-heading text-lg font-medium">{person.name}</p>
+                  <p className="mt-1 text-xs uppercase tracking-[0.12em] text-white/40">{person.role}</p>
+                  <a href={`tel:${person.phone.replaceAll("-", "")}`} className="mt-5 inline-flex items-center gap-2 text-sm text-white/65 transition-colors hover:text-starlight-blue">
+                    <Phone className="h-4 w-4" aria-hidden="true" />{person.phone}
+                  </a>
+                </article>
+              ))}
+              <article className="bg-space-black p-6 sm:col-span-2">
+                <p className="font-heading text-lg font-medium">{contactSection.faculty.name}</p>
+                <p className="mt-1 text-xs uppercase tracking-[0.12em] text-white/40">{contactSection.faculty.role}</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="border-t border-white/10 px-6 py-8 sm:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 text-[0.65rem] uppercase tracking-[0.16em] text-white/40 sm:flex-row sm:items-center sm:justify-between">
+          <span>ASTRATHON 2027 · NIT HAMIRPUR</span>
+          <span className="flex flex-wrap gap-x-5 gap-y-2"><span>NIT Hamirpur</span><span>Team Abraxas</span><span>Nimbus 2027</span></span>
+        </div>
+      </footer>
     </div>
   )
 }
