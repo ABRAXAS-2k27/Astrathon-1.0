@@ -20,7 +20,7 @@ export default function CustomCursor({ active }) {
     let frameId = 0
 
     const ship = {
-      x: width * 0.2,
+      x: width * 0.5,
       y: height * 0.5,
       targetX: width * 0.2,
       targetY: height * 0.5,
@@ -128,7 +128,7 @@ export default function CustomCursor({ active }) {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 w-full h-full pointer-events-none z-[100]"
+      className="fixed inset-0 w-full h-full pointer-events-none z-100"
       aria-hidden="true"
     />
   )

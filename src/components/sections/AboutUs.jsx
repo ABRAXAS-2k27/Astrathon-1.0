@@ -33,7 +33,7 @@ export function AboutUs() {
       <div className="mx-auto w-full max-w-3xl">
         {/* Top Kicker */}
         <div className="flex items-center gap-3 text-xs tracking-[0.22em] text-white/60 uppercase font-mono">
-          <span className="inline-block h-2 w-2 rounded-full bg-[#00d2ff] shadow-[0_0_8px_#00d2ff]" />
+          <span className="inline-block h-2 w-2 rounded-full bg-starlight-blue shadow-[0_0_8px_#00d2ff]" />
           <span>{about.kicker}</span>
         </div>
 

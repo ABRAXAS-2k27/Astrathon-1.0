@@ -3,27 +3,18 @@
  * the sitemap and the UI all read from this one object.
  */
 export const site = {
-  name: "Alaa Younsi",
+  name: "TEAM ABRAXAS",
   handle: "ashv3il",
-  tagline: "Problem Solving Enjoyer",
-  role: "Developer & Designer",
+  tagline: "BEYOND THE SENTIENT",
   // /** Injected from `SITE_URL` in vite.config.ts — never hard-code it twice. */
   // url: __SITE_URL__,
   locale: "en",
   twitterHandle: "@ashv3il",
   description:
-    "Alaa Younsi is a developer and designer specializing in website development, design, and server-side services. Explore creative projects and innovative digital solutions.",
-  jobTitle: "Full-Stack Developer & UI/UX Designer",
-  birthPlace: "Skikda, Algeria",
-};
+    "Team Abraxas is the engineering physics branch's departmental club - a vibrant community driven by passion for technology and discovery. We explore diverse physics disciplines from quantum computing to particle physics, creating technological innovations while unraveling universal mysteries. As physics enthusiasts, we've built a space where curiosity thrives and knowledge grows. Through engaging discussions, demonstrations, and groundbreaking discoveries, we're building a legacy that combines scientific exploration with practical innovation, inviting fellow enthusiasts to join us in pushing the boundaries of what's possible.",
+}
 
-export const socials = {
-  github: "https://github.com/Alaa-Younsi",
-  leetcode: "https://leetcode.com/u/alaa-younsi/",
-  instagram: "https://www.instagram.com/ashv3il/",
-  x: "https://x.com/ashv3il",
-  linktree: "https://linktr.ee/ashv3il",
-} ;
+export const socials = { instagram: "https://www.instagram.com/team_abraxas", linkedin: "https://www.linkedin.com/company/abraxas-nith/" } ;
 
 export const SECTIONS = ["home", "projects", "info", "contact"];
 

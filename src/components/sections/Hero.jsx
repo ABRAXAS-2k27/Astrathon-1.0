@@ -36,7 +36,7 @@ export function Hero({ active }) {
         })}
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[#030308]" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-linear-to-b from-transparent to-space-black" aria-hidden="true" />
     </div>
   )
 }

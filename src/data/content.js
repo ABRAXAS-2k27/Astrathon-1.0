@@ -23,9 +23,7 @@ export const about = {
 }
 
 export const contactLinks = [
-  { label: "Instagram↗", href: socials.instagram, description: "Visit the Instagram profile of Alaa Younsi (opens in a new tab)" },
-  { label: "X↗", href: socials.x, description: "Visit the X profile of Alaa Younsi (opens in a new tab)" },
-  { label: "Book a meeting↗", href: "/start", description: "Book a meeting with Alaa Younsi", internal: true },
+  { label: "Instagram↗", href: socials.instagram, description: "Visit the Instagram profile of TEAM ABRAXAS (opens in a new tab)" },
 ]
 
 export const projectsHeading = "■ Development & Design Projects"
