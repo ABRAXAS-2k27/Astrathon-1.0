@@ -7,6 +7,7 @@ import { Route, Routes } from "react-router"
 import { Hero } from "./components/sections/Hero"
 import { AboutUs } from "./components/sections/AboutUs"
 import { CometTransition } from "./prototype/CometPrototype"
+import { EventSections } from "./components/sections/EventSections"
 
 function App() {
   const [showRoutes, setShowRoutes] = useState(false)
@@ -39,10 +40,13 @@ function App() {
             <Route
               path="/"
               element={
-                <CometTransition
-                  hero={<Hero active={showRoutes} />}
-                  about={<AboutUs />}
-                />
+                <>
+                  <CometTransition
+                    hero={<Hero active={showRoutes} />}
+                    about={<AboutUs />}
+                  />
+                  <EventSections />
+                </>
               }
             />
             {/* Main Framework Content Sections */}

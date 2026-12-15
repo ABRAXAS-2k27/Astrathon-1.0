@@ -1,12 +1,12 @@
 import { useState, useEffect, useRef, useCallback } from "react"
-import { Sparkles, Calendar, Handshake, Award, MessageSquare } from "lucide-react"
+import { Sparkles, Orbit, Telescope, Calendar } from "lucide-react"
 import { motion } from "framer-motion"
 
-function getAboutScrollTarget() {
-  const section = document.getElementById("comet-transition")
-  if (!section) return 0
-  const top = section.getBoundingClientRect().top + window.scrollY
-  return Math.max(0, top + section.offsetHeight - window.innerHeight)
+function getSectionScrollTarget(id) {
+  if (id === "home") return 0
+  const section = document.getElementById(id)
+  if (!section) return null
+  return Math.max(0, section.getBoundingClientRect().top + window.scrollY - 80)
 }
 
 function easeInOutCubic(t) {
@@ -56,12 +56,11 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const aboutTarget = getAboutScrollTarget()
-      if (aboutTarget > 0 && window.scrollY >= aboutTarget - window.innerHeight * 0.25) {
-        setActiveSection("about")
-      } else {
-        setActiveSection("home")
-      }
+      const sections = ["mission", "tracks", "protocol", "timeline"]
+      const current = sections
+        .filter(id => document.getElementById(id)?.getBoundingClientRect().top <= window.innerHeight * 0.4)
+        .pop()
+      setActiveSection(current ?? "home")
     }
 
     window.addEventListener("scroll", handleScroll, { passive: true })
@@ -78,21 +77,18 @@ export default function Navbar() {
   }, [cancelProgrammaticScroll])
 
   const handleNavClick = (e, href) => {
-    if (href === "#home") {
+    if (href.startsWith("#")) {
       e.preventDefault()
-      scrollToY(0)
-    } else if (href === "#about") {
-      e.preventDefault()
-      scrollToY(getAboutScrollTarget())
+      const target = getSectionScrollTarget(href.slice(1))
+      if (target !== null) scrollToY(target)
     }
   }
 
   const links = [
-    { href: "#about", id: "about", icon: Sparkles, label: "About" },
+    { href: "#mission", id: "mission", icon: Sparkles, label: "Mission" },
+    { href: "#tracks", id: "tracks", icon: Orbit, label: "Tracks" },
+    { href: "#protocol", id: "protocol", icon: Telescope, label: "Protocol" },
     { href: "#timeline", id: "timeline", icon: Calendar, label: "Timeline" },
-    { href: "#sponsors", id: "sponsors", icon: Handshake, label: "Sponsors" },
-    { href: "#prizes", id: "prizes", icon: Award, label: "Prizes" },
-    { href: "#faq", id: "faq", icon: MessageSquare, label: "FAQ" },
   ]
 
   return (
@@ -138,7 +134,8 @@ export default function Navbar() {
             )
           })}
           <a
-            href="#register"
+            href="#protocol"
+            onClick={(e) => handleNavClick(e, "#protocol")}
             className="pointer-events-auto flex items-center gap-1.5 px-4 py-2 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 border border-transparent hover:border-white/10 transition-all duration-300"
           >
             <span className="inline-block font-heading animate-glitch-text" style={{ animationDelay: "1.5s" }}>
