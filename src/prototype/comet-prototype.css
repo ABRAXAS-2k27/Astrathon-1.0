@@ -1,0 +1,159 @@
+@font-face {
+  font-family: "Prototype Geist Mono";
+  src: url("/fonts/geist-mono-latin-wght-normal.woff2") format("woff2-variations");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Prototype Silkscreen";
+  src: url("/fonts/silkscreen-full-700-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: "Prototype Geist Mono", ui-monospace, monospace;
+  background: #030308;
+  color: #e8edf4;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #comet-prototype-root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+  background: #030308;
+}
+
+.comet-prototype {
+  min-height: 100vh;
+  background: #030308;
+}
+
+.prototype-hero,
+.prototype-arrival {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2rem;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 55%, #0a1019 0%, #030308 58%, #020407 100%);
+}
+
+.prototype-hero::before,
+.prototype-arrival::before {
+  position: absolute;
+  inset: 1.2rem;
+  border: 1px solid rgba(190, 214, 239, 0.09);
+  content: "";
+  pointer-events: none;
+}
+
+.prototype-kicker {
+  color: rgba(198, 215, 233, 0.54);
+  font-size: 0.65rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.prototype-hero h1,
+.prototype-arrival h2 {
+  margin: 1.4rem 0 0.9rem;
+  color: #f2f6fb;
+  font-family: "Prototype Silkscreen", monospace;
+  font-size: clamp(1.25rem, 4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+}
+
+.prototype-hero p,
+.prototype-arrival p {
+  margin: 0;
+  color: rgba(221, 231, 241, 0.62);
+  font-size: clamp(0.72rem, 1.4vw, 0.92rem);
+}
+
+.prototype-scroll-mark {
+  position: absolute;
+  bottom: 2.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: rgba(198, 215, 233, 0.48);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+}
+
+.prototype-scroll-mark span {
+  width: 1px;
+  height: 2rem;
+  background: linear-gradient(to bottom, rgba(215, 233, 250, 0.8), transparent);
+}
+
+.comet-sequence {
+  position: relative;
+  height: 220svh;
+  background: #030308;
+}
+
+.comet-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: #030308;
+}
+
+.comet-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.arrival-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: #f1f7ff;
+  font-family: "Prototype Silkscreen", monospace;
+  font-size: clamp(1rem, 3vw, 1.8rem);
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-shadow: 0 0 24px rgba(180, 220, 255, 0.22);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.prototype-arrival {
+  min-height: 90svh;
+  background: radial-gradient(ellipse at 50% 45%, #09111a 0%, #030308 64%);
+}
+
+@media (max-width: 600px) {
+  .prototype-hero, .prototype-arrival { padding: 1.2rem; }
+  .prototype-hero::before, .prototype-arrival::before { inset: 0.65rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prototype-scroll-mark span { opacity: 0.35; }
+}

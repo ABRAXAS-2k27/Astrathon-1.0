@@ -11,7 +11,7 @@ export function Hero({ active }) {
   if (!active) return null
 
   return (
-    <div className="relative z-10 h-screen w-screen flex justify-center items-center">
+    <div id="home" className="relative z-10 h-svh w-screen flex justify-center items-center">
       <div className="flex w-full flex-col items-center text-center  text-fg font-silkscreen">
         {bio.map((line, index) => (
           <TypedText
@@ -35,6 +35,8 @@ export function Hero({ active }) {
           return <TypedLink key={link.href} line={line} href={link.href} description={link.description} className="block py-1 text-[0.85rem] transition-opacity duration-200 hover:opacity-50 sm:py-0 sm:text-[clamp(0.7rem,1vw,0.9rem)]" />
         })}
       </div>
+
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[#030308]" aria-hidden="true" />
     </div>
   )
 }

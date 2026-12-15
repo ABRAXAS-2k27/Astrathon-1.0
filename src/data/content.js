@@ -13,20 +13,12 @@ export const heroLinks = [
 ]
 
 export const about = {
-  heading: "■ Things that i can do",
-  intro: "I can do all sorts of digital services.",
-  groups: [
-    { label: "● Software Engineering & AI Systems", body: "Full-stack web development, AI SaaS agents, automation, Linux, networking, and security." },
-    { label: "● Design, Content & Growth", body: "UI/UX design, visual content creation, and performance-driven digital marketing for products and brands." },
-  ],
-  links: [
-    { label: "GitHub↗", href: socials.github, description: "Visit the GitHub profile of Alaa Younsi (opens in a new tab)" },
-    // Hidden for now — uncomment to bring LeetCode back.
-    // {
-    //   label: "LeetCode↗",
-    //   href: socials.leetcode,
-    //   description: "Visit the LeetCode profile of Alaa Younsi (opens in a new tab)",
-    // },
+  kicker: "01 // ABOUT US",
+  title: "ABRAXAS × ASTRATHON",
+  paragraphs: [
+    "Abraxas is the Engineering Physics club of NIT Hamirpur—a community of builders, physicists, and problem-solvers pushing beyond textbook theory into real-world experimentation and computation.",
+    "Astrathon is Abraxas's flagship hackathon built around the intersection of Physics × AI, where participants tackle challenges spanning scientific machine learning, simulations, astrophysics, quantum-inspired computing, and intelligent systems.",
+    "At its core, Astrathon brings together coders, researchers, and engineers for an intense sprint of first-principles thinking, rapid prototyping, and bold ideas without artificial boundaries.",
   ],
 }
 
