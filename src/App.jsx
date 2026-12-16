@@ -4,9 +4,8 @@ import SpaceBackground from "./components/SpaceBackground"
 import CustomCursor from "./components/CustomCursor"
 import BlackHole from "./components/BlackHole"
 import { Route, Routes } from "react-router"
-import { Hero } from "./components/sections/Hero"
-import { AboutUs } from "./components/sections/AboutUs"
-import { CometTransition } from "./prototype/CometPrototype"
+import OrbitalAscent from "./components/sections/OrbitalAscent"
+import AboutOrbit from "./components/sections/AboutOrbit"
 import { EventSections } from "./components/sections/EventSections"
 
 const BACKGROUND_EXCLUSION_EVENT = "astrathon:background-canvas-exclusion"
@@ -57,10 +56,8 @@ function App() {
               path="/"
               element={
                 <>
-                  <CometTransition
-                    hero={<Hero active={showRoutes} />}
-                    about={<AboutUs />}
-                  />
+                  <OrbitalAscent />
+                  <AboutOrbit />
                   <EventSections />
                 </>
               }

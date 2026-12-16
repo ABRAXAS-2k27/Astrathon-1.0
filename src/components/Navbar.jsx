@@ -6,9 +6,9 @@ import { useLocation, useNavigate } from "react-router"
 function getSectionScrollTarget(id) {
   if (id === "home") return 0
   if (id === "about") {
-    const transition = document.getElementById("comet-transition")
-    if (!transition) return null
-    return Math.max(0, transition.getBoundingClientRect().top + window.scrollY + transition.offsetHeight - window.innerHeight)
+    const ascent = document.querySelector(".oa")
+    if (!ascent) return null
+    return Math.max(0, ascent.getBoundingClientRect().top + window.scrollY + ascent.offsetHeight - window.innerHeight)
   }
   const section = document.getElementById(id)
   if (!section) return null
@@ -74,7 +74,15 @@ export default function Navbar() {
     if (!sectionId || sectionId === "home") return
 
     const target = getSectionScrollTarget(sectionId)
-    if (target !== null) window.scrollTo({ top: target, behavior: "auto" })
+    if (target === null) return
+    if (sectionId === "about") {
+      const timeout = window.setTimeout(() => {
+        const aboutTarget = getSectionScrollTarget(sectionId)
+        if (aboutTarget !== null) window.scrollTo({ top: aboutTarget, behavior: "instant" })
+      }, 100)
+      return () => window.clearTimeout(timeout)
+    }
+    window.scrollTo({ top: target, behavior: "auto" })
   }, [location.hash])
 
   useEffect(() => {
@@ -90,9 +98,13 @@ export default function Navbar() {
         setIsInUniverse(window.scrollY > window.innerHeight * 0.9)
       }
 
-      const sections = ["mission", "tracks", "eligibility", "timeline", "sponsors", "prizes", "contact"]
+      const sections = ["about", "tracks", "eligibility", "timeline", "sponsors", "prizes", "contact"]
       const current = sections
-        .filter(id => document.getElementById(id)?.getBoundingClientRect().top <= window.innerHeight * 0.4)
+        .filter(id => {
+          const section = document.getElementById(id)
+          const threshold = id === "about" ? window.innerHeight * 0.75 : window.innerHeight * 0.4
+          return section?.getBoundingClientRect().top <= threshold
+        })
         .pop()
       const activeSectionId = current ?? "home"
       const urlSectionId = current ?? (transitionProgress >= 0.72 ? "about" : "home")
@@ -155,7 +167,7 @@ export default function Navbar() {
   }
 
   const links = [
-    { href: "#mission", id: "mission", icon: Sparkles, label: "Mission" },
+    { href: "#about", id: "about", icon: Sparkles, label: "Mission" },
     { href: "#tracks", id: "tracks", icon: Orbit, label: "Tracks" },
     { href: "#eligibility", id: "eligibility", icon: Users, label: "Eligibility" },
     { href: "#timeline", id: "timeline", icon: Calendar, label: "Timeline" },

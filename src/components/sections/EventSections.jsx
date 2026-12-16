@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react"
 import { ContactSection } from "./event/ContactSection"
 import { EligibilitySection } from "./event/EligibilitySection"
 import { EventFooter } from "./event/EventFooter"
-import { MissionSection } from "./event/MissionSection"
 import { PrizesSection } from "./event/PrizesSection"
 import { SponsorsSection } from "./event/SponsorsSection"
 import { TimelineSection } from "./event/TimelineSection"
@@ -36,7 +35,6 @@ export function EventSections() {
 
   return (
     <div ref={revealRootRef} className="relative z-20 text-white">
-      <MissionSection />
       <TracksSection />
       <EligibilitySection />
       <TimelineSection />
