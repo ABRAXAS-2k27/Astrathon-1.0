@@ -183,7 +183,7 @@ export default function Navbar() {
       transition={{ duration: 0.6, ease: "easeOut" }}
       className={`pointer-events-auto fixed inset-x-0 top-0 z-50 font-heading transition-all duration-500 ${isInUniverse ? "pt-3" : "pt-0"}`}
     >
-      <div className={`navbar-shell flex items-center justify-between ${isInUniverse ? "is-condensed mx-3 h-12 max-w-5xl rounded-full px-3 sm:mx-6 sm:px-5 lg:mx-auto" : "mx-auto h-16 max-w-7xl px-4 sm:px-6"}`}>
+      <div className={`navbar-shell flex items-center justify-between ${isInUniverse ? "is-condensed mx-3 h-12 max-w-6xl rounded-full px-3 sm:mx-6 sm:px-5 lg:mx-auto" : "mx-auto h-16 max-w-7xl px-4 sm:px-6"}`}>
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, "#home")}
