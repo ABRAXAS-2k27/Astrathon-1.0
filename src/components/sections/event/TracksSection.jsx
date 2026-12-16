@@ -1,8 +1,13 @@
-import { useState } from "react"
+import { useLayoutEffect, useRef } from "react"
 import { ArrowUpRight, Atom, Orbit, Sparkles, Telescope } from "lucide-react"
+import { gsap } from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { tracks, tracksSection } from "@/data/event"
+import { usePrefersReducedMotion } from "@/hooks/useMediaQuery"
 import { EventSection } from "./EventSection"
 import { SectionKicker } from "./SectionKicker"
+
+gsap.registerPlugin(ScrollTrigger)
 
 const trackIcons = {
   quantum: Atom,
@@ -12,9 +17,40 @@ const trackIcons = {
 }
 
 export function TracksSection() {
-  const [selectedTrack, setSelectedTrack] = useState(0)
-  const activeTrack = tracks[selectedTrack]
-  const ActiveTrackIcon = trackIcons[activeTrack.id]
+  const cardsRef = useRef(null)
+  const reducedMotion = usePrefersReducedMotion()
+
+  useLayoutEffect(() => {
+    if (reducedMotion) return
+
+    const context = gsap.context(() => {
+      gsap.fromTo(
+        ".track-card",
+        {
+          autoAlpha: 0,
+          y: 56,
+          rotateX: -12,
+          transformPerspective: 1000,
+          transformOrigin: "top center",
+        },
+        {
+          autoAlpha: 1,
+          y: 0,
+          rotateX: 0,
+          duration: 0.8,
+          stagger: 0.14,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: cardsRef.current,
+            start: "top 78%",
+            once: true,
+          },
+        },
+      )
+    }, cardsRef)
+
+    return () => context.revert()
+  }, [reducedMotion])
 
   return (
     <EventSection id="tracks">
@@ -27,45 +63,52 @@ export function TracksSection() {
           <p className="max-w-md text-sm leading-7 text-white/55">{tracksSection.intro}</p>
         </div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
-          <div className="border-t border-starlight-blue/60">
-            {tracks.map(({ id, name }, index) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setSelectedTrack(index)}
-                aria-pressed={selectedTrack === index}
-                className={`grid w-full grid-cols-[2.5rem_1fr_auto] items-center gap-3 border-b border-white/15 py-6 text-left transition-colors sm:gap-6 sm:py-8 ${
-                  selectedTrack === index ? "text-white" : "text-white/55 hover:text-white"
-                }`}
-              >
-                <span className="font-heading text-xs text-starlight-blue/80">0{index + 1}</span>
-                <span className="font-heading text-lg font-medium sm:text-2xl">{name}</span>
-                <ArrowUpRight className={`h-5 w-5 transition-transform ${selectedTrack === index ? "translate-x-1 text-starlight-blue" : ""}`} />
-              </button>
-            ))}
-          </div>
+        <div ref={cardsRef} className="mt-12 grid gap-5 sm:grid-cols-2">
+          {tracks.map(({ id, name, focus, example, tags }, index) => {
+            const TrackIcon = trackIcons[id]
 
-          <div className="flex min-h-72 flex-col justify-between border border-white/10 bg-white/[0.025] p-6 sm:p-8">
-            <div>
-              <div className="flex h-12 w-12 items-center justify-center border border-starlight-blue/35 text-starlight-blue">
-                <ActiveTrackIcon className="h-6 w-6" />
-              </div>
-              <p className="mt-7 font-heading text-xs tracking-[0.18em] text-starlight-blue">0{selectedTrack + 1} / TRACK</p>
-              <h3 className="mt-3 font-heading text-2xl font-semibold leading-snug">{activeTrack.name}</h3>
-              <p className="mt-4 text-sm leading-7 text-white/60">{activeTrack.focus}</p>
-              <p className="mt-5 border-l border-starlight-blue/50 pl-4 text-sm leading-6 text-white/45">
-                <span className="font-heading text-[0.6rem] uppercase tracking-[0.15em] text-starlight-blue">Example</span>
-                <br />
-                {activeTrack.example}
-              </p>
-            </div>
-            <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/10 pt-5">
-              {activeTrack.tags.map(tag => (
-                <span key={tag} className="font-heading text-[0.65rem] uppercase tracking-wider text-white/45">{tag}</span>
-              ))}
-            </div>
-          </div>
+            return (
+              <article
+                key={id}
+                aria-labelledby={`track-${id}`}
+                className="track-card group relative flex flex-col overflow-hidden border border-white/10 bg-white/[0.025] p-6 transition-colors duration-300 hover:border-starlight-blue/45 hover:bg-white/[0.045] sm:p-8"
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-br from-starlight-blue/10 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                />
+                <div className="relative flex h-full flex-col">
+                  <div className="flex items-start justify-between">
+                    <span className="flex h-12 w-12 items-center justify-center border border-starlight-blue/35 text-starlight-blue">
+                      <TrackIcon className="h-6 w-6" aria-hidden="true" />
+                    </span>
+                    <span className="inline-flex items-center gap-2 font-heading text-xs tracking-[0.16em] text-starlight-blue">
+                      0{index + 1} / TRACK
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden="true" />
+                    </span>
+                  </div>
+
+                  <h3 id={`track-${id}`} className="mt-7 font-heading text-xl font-semibold leading-snug sm:text-2xl">
+                    {name}
+                  </h3>
+                  <p className="mt-4 flex-1 text-sm leading-7 text-white/60">{focus}</p>
+
+                  <div className="mt-6 border-t border-white/10 pt-5">
+                    <p className="font-heading text-[0.6rem] uppercase tracking-[0.15em] text-starlight-blue">Example</p>
+                    <p className="mt-2 text-sm leading-6 text-white/45">{example}</p>
+                  </div>
+
+                  <ul className="mt-6 flex flex-wrap gap-2">
+                    {tags.map(tag => (
+                      <li key={tag} className="border border-white/10 px-2.5 py-1 font-heading text-[0.6rem] uppercase tracking-wider text-white/45">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </EventSection>
