@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import AbraxasLogo from "@/assets/brand-marks/AbraxasMark.png";
 import NimbusLogo from "@/assets/brand-marks/NimbusMark.png";
+import HeroField from "./HeroField";
 import "./OrbitalAscent.css";
 
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
@@ -173,6 +174,7 @@ export default function OrbitalAscent({
           <div className="oa__sun" />
         </div>
 
+        <HeroField />
         <div className="oa__hero">
           <h1 className="oa__title" aria-label={title}>
             {letters.map((L, i) => (
