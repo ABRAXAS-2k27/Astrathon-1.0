@@ -98,7 +98,7 @@ export default function Navbar() {
         setIsInUniverse(window.scrollY > window.innerHeight * 0.9)
       }
 
-      const sections = ["about", "tracks", "eligibility", "timeline", "sponsors", "prizes", "contact"]
+      const sections = ["about", "eligibility", "timeline", "tracks", "prizes", "sponsors", "contact"]
       const current = sections
         .filter(id => {
           const section = document.getElementById(id)
@@ -168,11 +168,11 @@ export default function Navbar() {
 
   const links = [
     { href: "#about", id: "about", icon: Sparkles, label: "Mission" },
-    { href: "#tracks", id: "tracks", icon: Orbit, label: "Tracks" },
     { href: "#eligibility", id: "eligibility", icon: Users, label: "Eligibility" },
     { href: "#timeline", id: "timeline", icon: Calendar, label: "Timeline" },
-    { href: "#sponsors", id: "sponsors", icon: Award, label: "Sponsors" },
+    { href: "#tracks", id: "tracks", icon: Orbit, label: "Tracks" },
     { href: "#prizes", id: "prizes", icon: Award, label: "Prizes" },
+    { href: "#sponsors", id: "sponsors", icon: Award, label: "Sponsors" },
     { href: "#contact", id: "contact", icon: Mail, label: "Contact" },
   ]
 

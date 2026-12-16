@@ -35,11 +35,11 @@ export function EventSections() {
 
   return (
     <div ref={revealRootRef} className="relative z-20 text-white">
-      <TracksSection />
       <EligibilitySection />
       <TimelineSection />
-      <SponsorsSection />
+      <TracksSection />
       <PrizesSection />
+      <SponsorsSection />
       <ContactSection />
       <EventFooter />
     </div>
