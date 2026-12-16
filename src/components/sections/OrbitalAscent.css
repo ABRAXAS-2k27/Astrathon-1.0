@@ -1,8 +1,9 @@
 .oa { --oa-accent: var(--accent, #22d3ee); --oa-text: var(--text, #e8f1ff); --oa-muted: var(--muted, #8da2bd);
   position: relative; height: 280vh; }
 .oa__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg, #04060c);
-  --cue: 1; --sub: 1; --rise: 1; --sun: 0; --sunx: 12%; --haze: 0; --aurora: 0; --arrive: 0; }
+  --cue: 1; --sub: 1; --rise: 1; --sun: 0; --sunx: 12%; --haze: 0; --aurora: 0; --arrive: 0; --scene-fade: 0; }
 .oa__stage > * { position: absolute; }
+.oa__stage::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; z-index: 1; height: 26vh; background: linear-gradient(to bottom, transparent, #030308); opacity: var(--scene-fade); pointer-events: none; }
 .oa__stars { inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .oa__logos { top: 5rem; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: center; opacity: var(--sub); pointer-events: none; }
 .oa__logos img { width: 40px; height: 40px; object-fit: contain; }
@@ -43,12 +44,12 @@
 
 .oa__cue { left: 0; right: 0; bottom: 6vh; padding: 8px; border: 0; background: transparent; text-align: center; font: inherit; font-size: 11px; letter-spacing: .22em; color: var(--oa-muted); opacity: var(--cue); cursor: pointer; pointer-events: auto; }
 .oa__cue:focus-visible { outline: 2px solid var(--oa-accent); outline-offset: 4px; }
-.oa__hud { left: 24px; bottom: 20px; font-size: 11px; letter-spacing: .16em; color: var(--oa-accent); opacity: calc(.35 + var(--haze) * .5); pointer-events: none; }
+.oa__hud { left: 24px; bottom: 20px; z-index: 2; font-size: 11px; letter-spacing: .16em; color: var(--oa-accent); opacity: calc(.35 + var(--haze) * .5); pointer-events: none; }
 .oa__hud b { font-weight: 400; display: inline-block; min-width: 3ch; text-align: right; }
 
 /* reduced motion: no pinned scroll, final composition shown statically */
 .oa.is-static { height: auto; }
-.oa__stage.is-static { position: relative; height: 100vh; --cue: 0; --sub: 1; --rise: 0; --sun: .6; --sunx: 28%; --haze: .8; --aurora: .6; --arrive: 1; }
+.oa__stage.is-static { position: relative; height: 100vh; --cue: 0; --sub: 1; --rise: 0; --sun: .6; --sunx: 28%; --haze: .8; --aurora: .6; --arrive: 1; --scene-fade: 1; }
 .oa__stage.is-static .oa__hero { top: 16vh; }
 .oa__stage.is-static .oa__arrive { top: 40vh; }
 .oa__stage.is-static .oa__lights, .oa__stage.is-static .oa__aurora { animation: none; }

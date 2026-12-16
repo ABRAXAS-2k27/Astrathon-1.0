@@ -72,6 +72,7 @@ export default function OrbitalAscent({
       set("--haze", seg(p, 0.25, 0.8).toFixed(3));
       set("--aurora", seg(p, 0.5, 0.9).toFixed(3));
       set("--arrive", seg(p, 0.52, 0.86).toFixed(3));
+      set("--scene-fade", seg(p, 0.68, 1).toFixed(3));
       letterRefs.current.forEach((el, i) => {
         const L = letters[i];
         if (!el || !L) return;
