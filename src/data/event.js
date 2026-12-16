@@ -113,8 +113,6 @@ export const prizeSection = {
   kicker: "ORBITAL PRIZE MANIFEST",
   title: "Celebrate every kind of breakthrough.",
   intro: "Awards recognize overall winners, track projects, and special categories.",
-  totalPool: 250000,
-  totalPoolLabel: "IN PRIZES",
 }
 
 export const prizeCategories = [
@@ -131,8 +129,7 @@ export const prizeCategories = [
 export const championPrizes = [
   {
     id: "second",
-    rank: "2ND PLACE",
-    amount: "₹50,000",
+    rank: "2nd Place",
     perks: "Silver Crest + Cloud Credits + Fast-Track Review",
     celestial: "exoplanet",
     baseSpeed: 18,
@@ -140,8 +137,7 @@ export const championPrizes = [
   },
   {
     id: "first",
-    rank: "1ST PLACE",
-    amount: "₹1,00,000",
+    rank: "1st Place",
     perks: "Quantum Trophy + Cloud Credits + Research Mentorship",
     celestial: "quantum-core",
     baseSpeed: 24,
@@ -149,8 +145,7 @@ export const championPrizes = [
   },
   {
     id: "third",
-    rank: "3RD PLACE",
-    amount: "₹35,000",
+    rank: "3rd Place",
     perks: "Bronze Crest + Cloud Credits + Hardware Swag",
     celestial: "planetoid",
     baseSpeed: 15,
@@ -162,7 +157,6 @@ export const wavePrizeCategories = [
   {
     id: "02",
     title: "Best in Quantum and Emerging Technologies",
-    amount: "₹25,000",
     tag: "QUANTUM & EMERGING TECH",
     sponsorNote: "CATEGORY SPONSORSHIP OPEN",
     focus: "Quantum computing, quantum sensing, advanced materials, and next-generation deep-tech builds.",
@@ -174,7 +168,6 @@ export const wavePrizeCategories = [
   {
     id: "03",
     title: "Cosmos: Space and Astrophysics",
-    amount: "₹25,000",
     tag: "SPACE & ASTROPHYSICS",
     sponsorNote: "CATEGORY SPONSORSHIP OPEN",
     focus: "Satellites, telescope pipelines, exoplanet detection, and tools built to decode the cosmos.",
@@ -186,7 +179,6 @@ export const wavePrizeCategories = [
   {
     id: "04",
     title: "Energy and Earth Systems",
-    amount: "₹25,000",
     tag: "CLEAN ENERGY & CLIMATE",
     sponsorNote: "CATEGORY SPONSORSHIP OPEN",
     focus: "Clean energy forecasting, climate telemetry, seismic alert systems, and planetary sustainability.",
@@ -198,7 +190,6 @@ export const wavePrizeCategories = [
   {
     id: "05",
     title: "Open Innovation in Physics",
-    amount: "₹25,000",
     tag: "OPEN PHYSICS FRONTIER",
     sponsorNote: "CATEGORY SPONSORSHIP OPEN",
     focus: "Original lab instruments, interactive physics simulators, and cross-disciplinary breakthroughs.",
@@ -210,7 +201,6 @@ export const wavePrizeCategories = [
   {
     id: "06",
     title: "Beginner Hack",
-    amount: "₹15,000",
     tag: "FIRST-TIME BUILDERS",
     sponsorNote: "SPECIAL AWARD",
     focus: "Standout working prototype engineered by a team making their first hackathon debut.",
@@ -222,7 +212,6 @@ export const wavePrizeCategories = [
   {
     id: "07",
     title: "All-Girls Team",
-    amount: "₹15,000",
     tag: "WOMEN IN SCIENCE & TECH",
     sponsorNote: "SPECIAL AWARD",
     focus: "Highest-impact physics and engineering solution built by an all-women team.",
@@ -234,7 +223,6 @@ export const wavePrizeCategories = [
   {
     id: "08",
     title: "Postgraduate Hack",
-    amount: "₹15,000",
     tag: "M.SC / M.TECH RESEARCH",
     sponsorNote: "SPECIAL AWARD",
     focus: "Deepest research rigor, mathematical modeling, and experimental execution by PG innovators.",
