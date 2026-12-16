@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import heroField from "./heroField";
+import heroField from "./heroField.js";
 
 export default function HeroField() {
   const ref = useRef(null);

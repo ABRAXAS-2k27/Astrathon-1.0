@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import AbraxasLogo from "@/assets/brand-marks/AbraxasMark.png";
 import NimbusLogo from "@/assets/brand-marks/NimbusMark.png";
-import HeroField from "./HeroField";
+import HeroField from "./HeroField.jsx";
 import "./OrbitalAscent.css";
 
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
