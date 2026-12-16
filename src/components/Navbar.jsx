@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react"
-import { Sparkles, Orbit, Users, Calendar, Award, Mail, Menu, X } from "lucide-react"
+import { Sparkles, Orbit, Users, Calendar, Award, Mail, Menu, X, ArrowUpRight } from "lucide-react"
 import { motion } from "motion/react"
-import { useLocation, useNavigate } from "react-router"
+import { Link, useLocation, useNavigate } from "react-router"
 
 function getSectionScrollTarget(id) {
   if (id === "home") return 0
@@ -221,6 +221,13 @@ export default function Navbar() {
           })}
         </div>
 
+        <Link
+          to="/register"
+          className="hidden items-center gap-1.5 rounded-xl border border-starlight-blue/60 bg-starlight-blue/15 px-3 py-2 text-[0.62rem] font-semibold uppercase tracking-wider text-white transition-colors hover:bg-starlight-blue hover:text-space-black lg:inline-flex xl:px-4 xl:text-xs"
+        >
+          Register <ArrowUpRight className="h-3.5 w-3.5" />
+        </Link>
+
         <button
           ref={mobileMenuButtonRef}
           type="button"
@@ -262,6 +269,13 @@ export default function Navbar() {
                 </a>
               )
             })}
+            <Link
+              to="/register"
+              onClick={() => setMobileMenuOpen(false)}
+              className="mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-starlight-blue/60 bg-starlight-blue/15 px-3 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-starlight-blue hover:text-space-black"
+            >
+              Register <ArrowUpRight className="h-4 w-4" />
+            </Link>
           </div>
         </motion.div>
       )}

@@ -1,4 +1,5 @@
 import { ArrowUpRight, Users } from "lucide-react"
+import { Link } from "react-router"
 import { eligiblePrograms, eligibilitySection, expectedTurnout } from "@/data/event"
 import { EventSection } from "./EventSection"
 import { SectionKicker } from "./SectionKicker"
@@ -13,6 +14,12 @@ export function EligibilitySection() {
           <div>
             <p className="text-sm leading-7 text-white/60 sm:text-base">{eligibilitySection.intro}</p>
             <p className="mt-3 font-heading text-sm text-starlight-blue">{eligibilitySection.registration}</p>
+            <Link
+              to="/register"
+              className="mt-4 inline-flex items-center gap-2 rounded-lg border border-starlight-blue/60 bg-starlight-blue/15 px-5 py-3 font-heading text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-starlight-blue hover:text-space-black"
+            >
+              Register <ArrowUpRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
 
