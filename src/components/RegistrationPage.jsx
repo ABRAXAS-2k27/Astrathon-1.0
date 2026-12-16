@@ -4,6 +4,7 @@ import { Link } from "react-router"
 import { eligiblePrograms, eligibilitySection, mission, tracks } from "@/data/event"
 
 const fieldClassName = "min-h-12 w-full rounded-lg border border-white/10 bg-space-black/70 px-4 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-starlight-blue"
+const selectClassName = `${fieldClassName} [color-scheme:dark] [&>option]:bg-[#080d18] [&>option]:text-white`
 const labelClassName = "grid gap-2 text-xs font-medium uppercase tracking-[0.12em] text-white/65"
 
 function FormField({ label, children, className = "" }) {
@@ -115,13 +116,13 @@ export default function RegistrationPage() {
                 <input className={fieldClassName} name="institution" type="text" autoComplete="organization" placeholder="Your college or university" required />
               </FormField>
               <FormField label="Program">
-                <select className={fieldClassName} name="program" defaultValue="" required>
+                <select className={selectClassName} name="program" defaultValue="" required>
                   <option value="" disabled>Select your program</option>
                   {eligiblePrograms.map(program => <option key={program} value={program}>{program}</option>)}
                 </select>
               </FormField>
               <FormField label="Current year">
-                <select className={fieldClassName} name="studyYear" defaultValue="" required>
+                <select className={selectClassName} name="studyYear" defaultValue="" required>
                   <option value="" disabled>Select your year</option>
                   {["1st year", "2nd year", "3rd year", "4th year", "5th year or above"].map(year => (
                     <option key={year} value={year}>{year}</option>
@@ -149,7 +150,7 @@ export default function RegistrationPage() {
             <div className="mt-8">
               <FormSection number="03" title="Your idea" description="Choose a track and tell us what you hope to build.">
                 <FormField label="Preferred track" className="sm:col-span-2">
-                  <select className={fieldClassName} name="track" defaultValue="" required>
+                  <select className={selectClassName} name="track" defaultValue="" required>
                     <option value="" disabled>Select a track</option>
                     {tracks.map(track => <option key={track.id} value={track.id}>{track.name}</option>)}
                   </select>
