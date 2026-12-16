@@ -9,15 +9,31 @@ import { AboutUs } from "./components/sections/AboutUs"
 import { CometTransition } from "./prototype/CometPrototype"
 import { EventSections } from "./components/sections/EventSections"
 
+const BACKGROUND_EXCLUSION_EVENT = "astrathon:background-canvas-exclusion"
+
 function App() {
   const [showRoutes, setShowRoutes] = useState(false)
   const [cursorTrackerActive, setCursorTrackerActive] = useState(false)
+  const [backgroundExclusions, setBackgroundExclusions] = useState(() => new Set())
   const revealTimeoutRef = useRef(null)
 
   useEffect(() => {
     return () => {
       if (revealTimeoutRef.current) clearTimeout(revealTimeoutRef.current)
     }
+  }, [])
+
+  useEffect(() => {
+    const updateBackgroundExclusions = event => {
+      setBackgroundExclusions(current => {
+        const next = new Set(current)
+        if (event.detail.excluded) next.add(event.detail.source)
+        else next.delete(event.detail.source)
+        return next
+      })
+    }
+    window.addEventListener(BACKGROUND_EXCLUSION_EVENT, updateBackgroundExclusions)
+    return () => window.removeEventListener(BACKGROUND_EXCLUSION_EVENT, updateBackgroundExclusions)
   }, [])
 
   const handleExplode = () => {
@@ -30,7 +46,7 @@ function App() {
       {/* Dynamic Galactic Cosmic Void Background */}
       <BlackHole onExplode={handleExplode} />
       {/* Dynamic Galactic Cosmic Void Background */}
-      <SpaceBackground active={cursorTrackerActive} />
+      {backgroundExclusions.size === 0 && <SpaceBackground active={cursorTrackerActive} />}
       <CustomCursor active={cursorTrackerActive} />
       {showRoutes && (
         <>

@@ -71,29 +71,6 @@ export const timelineSection = {
   intro: "Registration opens on 20 December 2026. The 24-hour hackathon runs from 30 to 31 January 2027.",
 }
 
-export const timelinePhases = [
-  {
-    date: "20 DEC 2026",
-    title: "Registrations open",
-    description: "Free registration opens for eligible students from colleges across India.",
-  },
-  {
-    date: "24 JAN 2027",
-    title: "Registrations close",
-    description: "Last day to register for Astrathon 2027.",
-  },
-  {
-    date: "30 JAN 2027",
-    title: "Day 1 - Opening and hacking begins",
-    description: "Opening ceremony, team briefing, and the start of the build sprint at NIT Hamirpur.",
-  },
-  {
-    date: "31 JAN 2027",
-    title: "Day 2 - Final demos, judging, and awards",
-    description: "Teams present their projects to the expert jury, followed by the awards.",
-  },
-]
-
 export const sponsorSection = {
   number: "05",
   kicker: "Why sponsor Astrathon?",
