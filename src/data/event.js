@@ -109,10 +109,12 @@ export const sponsorBenefits = [
 export const sponsorTiers = ["Gold Sponsor", "In-Kind Sponsor", "Media Partner"]
 
 export const prizeSection = {
-  number: "06",
-  kicker: "Prize categories",
+  number: "05",
+  kicker: "ORBITAL PRIZE MANIFEST",
   title: "Celebrate every kind of breakthrough.",
   intro: "Awards recognize overall winners, track projects, and special categories.",
+  totalPool: 250000,
+  totalPoolLabel: "IN PRIZES",
 }
 
 export const prizeCategories = [
@@ -124,6 +126,123 @@ export const prizeCategories = [
   "Best Beginner Hack",
   "Best All-Girls Team",
   "Best Postgraduate Hack",
+]
+
+export const championPrizes = [
+  {
+    id: "second",
+    rank: "2ND PLACE",
+    amount: "₹50,000",
+    perks: "Silver Crest + Cloud Credits + Fast-Track Review",
+    celestial: "exoplanet",
+    baseSpeed: 18,
+    position: "left",
+  },
+  {
+    id: "first",
+    rank: "1ST PLACE",
+    amount: "₹1,00,000",
+    perks: "Quantum Trophy + Cloud Credits + Research Mentorship",
+    celestial: "quantum-core",
+    baseSpeed: 24,
+    position: "center",
+  },
+  {
+    id: "third",
+    rank: "3RD PLACE",
+    amount: "₹35,000",
+    perks: "Bronze Crest + Cloud Credits + Hardware Swag",
+    celestial: "planetoid",
+    baseSpeed: 15,
+    position: "right",
+  },
+]
+
+export const wavePrizeCategories = [
+  {
+    id: "02",
+    title: "Best in Quantum and Emerging Technologies",
+    amount: "₹25,000",
+    tag: "QUANTUM & EMERGING TECH",
+    sponsorNote: "CATEGORY SPONSORSHIP OPEN",
+    focus: "Quantum computing, quantum sensing, advanced materials, and next-generation deep-tech builds.",
+    planet: "quantum",
+    accent: "#38bdf8",
+    secondary: "#a78bfa",
+    baseSpeed: 22,
+  },
+  {
+    id: "03",
+    title: "Cosmos: Space and Astrophysics",
+    amount: "₹25,000",
+    tag: "SPACE & ASTROPHYSICS",
+    sponsorNote: "CATEGORY SPONSORSHIP OPEN",
+    focus: "Satellites, telescope pipelines, exoplanet detection, and tools built to decode the cosmos.",
+    planet: "cosmos",
+    accent: "#a78bfa",
+    secondary: "#38bdf8",
+    baseSpeed: 16,
+  },
+  {
+    id: "04",
+    title: "Energy and Earth Systems",
+    amount: "₹25,000",
+    tag: "CLEAN ENERGY & CLIMATE",
+    sponsorNote: "CATEGORY SPONSORSHIP OPEN",
+    focus: "Clean energy forecasting, climate telemetry, seismic alert systems, and planetary sustainability.",
+    planet: "energy",
+    accent: "#2dd4bf",
+    secondary: "#38bdf8",
+    baseSpeed: 19,
+  },
+  {
+    id: "05",
+    title: "Open Innovation in Physics",
+    amount: "₹25,000",
+    tag: "OPEN PHYSICS FRONTIER",
+    sponsorNote: "CATEGORY SPONSORSHIP OPEN",
+    focus: "Original lab instruments, interactive physics simulators, and cross-disciplinary breakthroughs.",
+    planet: "physics",
+    accent: "#60a5fa",
+    secondary: "#f59e0b",
+    baseSpeed: 20,
+  },
+  {
+    id: "06",
+    title: "Beginner Hack",
+    amount: "₹15,000",
+    tag: "FIRST-TIME BUILDERS",
+    sponsorNote: "SPECIAL AWARD",
+    focus: "Standout working prototype engineered by a team making their first hackathon debut.",
+    planet: "beginner",
+    accent: "#7dd3fc",
+    secondary: "#c4b5fd",
+    baseSpeed: 17,
+  },
+  {
+    id: "07",
+    title: "All-Girls Team",
+    amount: "₹15,000",
+    tag: "WOMEN IN SCIENCE & TECH",
+    sponsorNote: "SPECIAL AWARD",
+    focus: "Highest-impact physics and engineering solution built by an all-women team.",
+    planet: "all-girls",
+    accent: "#f472b6",
+    secondary: "#a78bfa",
+    baseSpeed: 21,
+  },
+  {
+    id: "08",
+    title: "Postgraduate Hack",
+    amount: "₹15,000",
+    tag: "M.SC / M.TECH RESEARCH",
+    sponsorNote: "SPECIAL AWARD",
+    focus: "Deepest research rigor, mathematical modeling, and experimental execution by PG innovators.",
+    planet: "postgraduate",
+    accent: "#818cf8",
+    secondary: "#38bdf8",
+    baseSpeed: 25,
+  },
 ]
 
 export const contactSection = {
