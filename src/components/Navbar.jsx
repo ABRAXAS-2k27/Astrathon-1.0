@@ -173,7 +173,7 @@ export default function Navbar() {
     { href: "#tracks", id: "tracks", icon: Orbit, label: "Tracks" },
     { href: "#prizes", id: "prizes", icon: Award, label: "Prizes" },
     { href: "#sponsors", id: "sponsors", icon: Award, label: "Sponsors" },
-    { href: "#contact", id: "contact", icon: Mail, label: "Contact" },
+    { href: "#contact", id: "contact", icon: Mail, label: "Organisers" },
   ]
 
   return (

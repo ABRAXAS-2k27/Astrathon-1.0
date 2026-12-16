@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react"
 import { ContactSection } from "./event/ContactSection"
 import { EligibilitySection } from "./event/EligibilitySection"
 import { EventFooter } from "./event/EventFooter"
+import { FAQSection } from "./event/FAQSection"
 import { PrizesSection } from "./event/PrizesSection"
 import { SponsorsSection } from "./event/SponsorsSection"
 import { TimelineSection } from "./event/TimelineSection"
@@ -41,6 +42,7 @@ export function EventSections() {
       <PrizesSection />
       <SponsorsSection />
       <ContactSection />
+      <FAQSection />
       <EventFooter />
     </div>
   )

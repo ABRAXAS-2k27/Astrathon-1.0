@@ -234,14 +234,42 @@ export const wavePrizeCategories = [
 ]
 
 export const contactSection = {
-  kicker: "Partner with Astrathon",
-  title: "Push physics beyond the boundaries of possibility.",
-  intro: "Partner with Astrathon and help shape the next generation of scientists and innovators.",
+  kicker: "Organisers",
+  title: "Meet the team behind Astrathon.",
+  intro: "Connect with the Astrathon organisers for event, registration, and participation questions.",
   emails: ["24bph025@nith.ac.in", "24bph009@nith.ac.in"],
-  website: "https://astrathon.vercel.app",
+  website: "https://astrathon-1-0.vercel.app",
   coordinators: [
     { name: "Anshu Roy", role: "Club Coordinator", phone: "+91-7738385936" },
     { name: "Arun Thakur", role: "Club Coordinator", phone: "+91-9317740731" },
   ],
   faculty: { name: "Dr. Arvind K. Gathania", role: "Faculty Incharge, Team Abraxas" },
 }
+
+export const faqSection = {
+  kicker: "Frequently asked",
+  title: "Questions, answered.",
+}
+
+export const faqs = [
+  {
+    question: "Who can participate in Astrathon?",
+    answer: "Astrathon is open to B.Tech, B.Sc, M.Tech, M.Sc, and integrated degree students from colleges across India.",
+  },
+  {
+    question: "Is registration free?",
+    answer: "Yes. Registration for Astrathon is completely free.",
+  },
+  {
+    question: "How long is the hackathon?",
+    answer: "Astrathon is a 24-hour hackathon scheduled for 30-31 January 2027.",
+  },
+  {
+    question: "Can teams use hardware or AI?",
+    answer: "Yes. Teams may use software, hardware, AI, simulations, or any technology that helps them build a working physics-based solution.",
+  },
+  {
+    question: "How do I register?",
+    answer: "Use the Register button in the navigation to open the registration page and submit your team details.",
+  },
+]
