@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { ArrowLeft, ArrowRight, CalendarDays, Check, Compass, Orbit, ShieldCheck, Sparkles } from "lucide-react"
+import { ArrowLeft, ArrowRight, CalendarDays, Check, Compass, Orbit, Sparkles } from "lucide-react"
 import { Link } from "react-router"
 import { eligiblePrograms, eligibilitySection, mission, tracks } from "@/data/event"
 
@@ -38,7 +38,7 @@ export default function RegistrationPage() {
   }, [])
 
   return (
-    <main className="relative z-10 min-h-screen px-4 pb-16 pt-6 sm:px-8 sm:pt-8">
+    <main className="relative z-10 max-h-screen px-4 pb-4 pt-6 sm:px-8 sm:pt-8">
       <div className="mx-auto max-w-6xl">
         <header className="flex items-center justify-between border-b border-white/10 pb-5">
           <Link to="/" className="font-heading text-xs font-black uppercase tracking-[0.18em] text-white sm:text-sm">
@@ -50,7 +50,7 @@ export default function RegistrationPage() {
           </Link>
         </header>
 
-        <div className="grid gap-8 py-10 min-[960px]:grid-cols-[0.8fr_1.2fr] min-[960px]:gap-8">
+        <div className="grid gap-8 pt-10 min-[960px]:grid-cols-[0.8fr_1.2fr] min-[960px]:gap-8">
           <aside className="min-[960px]:sticky min-[960px]:top-10 min-[960px]:self-start">
             <p className="inline-flex items-center gap-2 font-heading text-[0.65rem] uppercase tracking-[0.18em] text-starlight-blue">
               <Sparkles className="h-4 w-4" /> Astrathon 2027 · Registration
@@ -91,12 +91,6 @@ export default function RegistrationPage() {
               </div>
             </div>
 
-            <div className="mt-6 flex items-start gap-3 rounded-xl border border-starlight-blue/20 bg-starlight-blue/[0.06] p-4">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-starlight-blue" />
-              <p className="text-xs leading-5 text-white/60">
-                This is a form preview. Your details are not sent, stored, or registered yet.
-              </p>
-            </div>
           </aside>
 
           <form
@@ -168,8 +162,11 @@ export default function RegistrationPage() {
                     rows="4"
                   />
                 </FormField>
-                <FormField label="GitHub / portfolio link (optional)" className="sm:col-span-2">
-                  <input className={fieldClassName} name="portfolio" type="url" placeholder="https://" />
+                <FormField label="GitHub profile (optional)">
+                  <input className={fieldClassName} name="github" type="url" placeholder="https://github.com/username" />
+                </FormField>
+                <FormField label="Portfolio website (optional)">
+                  <input className={fieldClassName} name="portfolio" type="url" placeholder="https://your-site.com" />
                 </FormField>
               </FormSection>
             </div>
