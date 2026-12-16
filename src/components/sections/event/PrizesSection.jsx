@@ -1,10 +1,8 @@
-import { useEffect, useId, useRef, useState } from "react"
+import { useId, useRef, useState } from "react"
 import { ArrowRight, Sparkles } from "lucide-react"
 import {
   AnimatePresence,
-  animate,
   motion,
-  useInView,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -23,41 +21,6 @@ import {
   MiniPlanetIcon,
   QuantumCoreCelestial,
 } from "./PrizeCelestials"
-
-function IndianCountUp({ to = 250000 }) {
-  const ref = useRef(null)
-  const textRef = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: "-40px" })
-  const shouldReduceMotion = useReducedMotion()
-
-  useEffect(() => {
-    if (!isInView || !textRef.current) return undefined
-    if (shouldReduceMotion) {
-      textRef.current.textContent = `₹${to.toLocaleString("en-IN")}+`
-      return undefined
-    }
-
-    const controls = animate(0, to, {
-      duration: 1.9,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: latest => {
-        if (textRef.current) {
-          textRef.current.textContent = `₹${Math.round(latest).toLocaleString("en-IN")}+`
-        }
-      },
-    })
-
-    return () => controls.stop()
-  }, [isInView, shouldReduceMotion, to])
-
-  return (
-    <span ref={ref} style={{ fontVariantNumeric: "tabular-nums" }}>
-      <span ref={textRef}>
-        {shouldReduceMotion ? `₹${to.toLocaleString("en-IN")}+` : "₹0+"}
-      </span>
-    </span>
-  )
-}
 
 function HeroOrbitalRings() {
   const uid = useId().replace(/:/g, "")
@@ -168,7 +131,7 @@ function ChampionNode({ prize, index, parallaxX, parallaxY, activeId, setActiveI
         onBlur={() => setActiveId(current => (current === prize.id ? null : current))}
         onClick={() => setActiveId(current => (current === prize.id ? null : prize.id))}
         className="group relative flex flex-col items-center focus:outline-none"
-        aria-label={`${prize.rank} — ${prize.amount}. ${prize.perks}`}
+        aria-label={prize.rank}
       >
         <CelestialRotator
           baseSpeed={prize.baseSpeed}
@@ -201,8 +164,7 @@ function ChampionNode({ prize, index, parallaxX, parallaxY, activeId, setActiveI
           className="mt-2 inline-flex items-center gap-2 rounded-full border bg-[#050712]/70 px-3.5 py-1.5 backdrop-blur-md"
         >
           <span className="font-body text-[0.68rem] font-medium tracking-[0.12em] text-white/90 sm:text-xs">
-            {prize.rank} <span className="text-white/35">—</span>{" "}
-            <span className={isCenter ? "text-amber-200" : "text-cyan-200"}>{prize.amount}</span>
+            {prize.rank}
           </span>
         </motion.div>
 
@@ -514,7 +476,7 @@ function WaveformPrizeRow({ item, isActive, onActivate }) {
                       className="font-body text-[0.7rem] tracking-[0.16em] uppercase"
                       style={{ color: item.accent }}
                     >
-                      {item.amount} // {item.tag} • {item.sponsorNote}
+                      {item.tag} • {item.sponsorNote}
                     </p>
                     <p className="mt-1.5 max-w-xl font-body text-xs leading-6 text-white/65 sm:text-[0.8rem]">
                       {item.focus}
@@ -643,10 +605,10 @@ export function PrizesSection() {
                 className="relative flex flex-col items-center rounded-full border border-white/15 bg-white/[0.03] px-10 py-5 text-center shadow-[0_0_45px_rgba(56,189,248,0.12),inset_0_0_24px_rgba(167,139,250,0.08)] backdrop-blur-md"
               >
                 <span className="font-heading text-[clamp(1.75rem,3vw,2.45rem)] font-semibold tracking-tight text-white">
-                  <IndianCountUp to={prizeSection.totalPool} />
+                  Prizes
                 </span>
                 <span className="mt-1 font-body text-[0.68rem] uppercase tracking-[0.28em] text-[#38bdf8]/85">
-                  {prizeSection.totalPoolLabel}
+                  TO BE ANNOUNCED
                 </span>
               </motion.div>
             </div>
