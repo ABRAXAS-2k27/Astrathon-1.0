@@ -36,6 +36,16 @@ export default function OrbitalAscent({
     [title]
   );
 
+  const enterUniverse = () => {
+    const section = secRef.current;
+    if (!section) return;
+
+    const destination = section.getBoundingClientRect().top + window.scrollY + section.offsetHeight - window.innerHeight;
+    const behavior = reducedMotion() ? "auto" : "smooth";
+
+    window.scrollTo({ top: Math.max(0, destination), behavior });
+  };
+
   /* scroll progress -> CSS variables + per-letter dissolve */
   useEffect(() => {
     const sec = secRef.current, stage = stageRef.current;
@@ -195,7 +205,9 @@ export default function OrbitalAscent({
           </h2>
         </div>
 
-        <div className="oa__cue">{cue}</div>
+        <button type="button" className="oa__cue" onClick={enterUniverse} aria-label="Scroll to enter the universe">
+          {cue}
+        </button>
         <div className="oa__hud" aria-hidden="true">ALT <b ref={altRef}>408</b> KM · V 7.66 KM/S</div>
       </div>
     </section>

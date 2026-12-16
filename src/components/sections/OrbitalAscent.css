@@ -41,7 +41,8 @@
   --w: clamp(0, calc(var(--arrive) * 2 - var(--i) * .25), 1);
   opacity: var(--w); filter: blur(calc((1 - var(--w)) * 10px)); transform: translateY(calc((1 - var(--w)) * .5em)); }
 
-.oa__cue { left: 0; right: 0; bottom: 6vh; text-align: center; font-size: 11px; letter-spacing: .22em; color: var(--oa-muted); opacity: var(--cue); pointer-events: none; }
+.oa__cue { left: 0; right: 0; bottom: 6vh; padding: 8px; border: 0; background: transparent; text-align: center; font: inherit; font-size: 11px; letter-spacing: .22em; color: var(--oa-muted); opacity: var(--cue); cursor: pointer; pointer-events: auto; }
+.oa__cue:focus-visible { outline: 2px solid var(--oa-accent); outline-offset: 4px; }
 .oa__hud { left: 24px; bottom: 20px; font-size: 11px; letter-spacing: .16em; color: var(--oa-accent); opacity: calc(.35 + var(--haze) * .5); pointer-events: none; }
 .oa__hud b { font-weight: 400; display: inline-block; min-width: 3ch; text-align: right; }
 
