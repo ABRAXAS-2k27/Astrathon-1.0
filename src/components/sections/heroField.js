@@ -44,7 +44,12 @@ export default function heroField(canvas) {
   const sec0 = canvas.closest(".oa");
   const intro = !still && !(sec0 && sec0.getBoundingClientRect().top < -40);
   const hero = canvas.parentElement.querySelector(".oa__hero");
-  if (intro && hero) { hero.style.opacity = 0; hero.style.transition = "opacity 1.2s"; }
+  if (intro && hero) { hero.style.transition = "none"; hero.style.opacity = 0; }
+  const revealHero = () => {
+    if (!hero) return;
+    hero.style.transition = "opacity 1.2s";
+    hero.style.opacity = 1;
+  };
   let hole = intro ? blackHole(canvas) : null;
   // hold scrolling until the intro has played
   const block = (e) => {
@@ -64,11 +69,11 @@ export default function heroField(canvas) {
     t += Math.min(50, now - last || 16) / 1000; last = now;
     if (intro && p > 0.02) t = Math.max(t, 4.4); // page moved anyway (nav link, scrollbar): go straight to Earth
     g.clearRect(0, 0, w, h);
-    if (p >= 1) { finish(); if (hero) hero.style.opacity = 1; return; }
+    if (p >= 1) { finish(); revealHero(); return; }
     const k = intro ? Math.min(1, Math.max(0, (t - 2.4) / 2)) : 1;
     const m = k * k * (3 - 2 * k); // 0 = black hole, 1 = Earth
     const fade = (1 - p) * m;
-    if (hero && m > 0.8) hero.style.opacity = 1;
+    if (hero && m > 0.8 && hero.style.opacity !== "1") revealHero();
     if (m === 0) {
       const introRadius = Math.min(w, h) * 0.34 * (1 + p * 1.6) * 0.38;
       if (hole) hole.draw(w / 2, h * 0.45, introRadius, t, Math.min(1, t / 0.8));
@@ -94,13 +99,24 @@ export default function heroField(canvas) {
     disc(cx, cy, R * 0.9, R * 1.22, [[0, "rgba(255,255,255,0)"], [0.3, "rgba(255,255,255,.3)"], [1, "rgba(255,255,255,0)"]]);
     disc(cx - R * 0.45, cy - R * 0.4, 0, R, [[0, "#242424"], [0.55, "#0e0e0e"], [1, "#000000"]]);
     g.globalAlpha = 1;
+    const brightnessPaths = Array.from({ length: 6 }, () => []);
     dots.forEach((v) => {
       const [X, Y, Z] = turn(v);
       if (Z < 0) return;
       const sun = Math.max(0, -0.6 * X - 0.45 * Y + 0.66 * Z); // lit from the upper left
-      g.fillStyle = `rgba(${"255,255,255"},${(0.35 + sun * 0.6) * calm(Y) * fade})`;
-      g.fillRect(cx + X * R - 1, cy + Y * R - 1, 2, 2);
+      const brightness = (0.35 + sun * 0.6) * calm(Y);
+      const level = Math.min(5, Math.max(0, Math.round(brightness * 5)));
+      brightnessPaths[level].push([cx + X * R - 1, cy + Y * R - 1]);
     });
+    g.globalAlpha = fade;
+    brightnessPaths.forEach((points, level) => {
+      if (!points.length) return;
+      g.fillStyle = `rgba(255,255,255,${level / 5})`;
+      g.beginPath();
+      points.forEach(([x, y]) => g.rect(x, y, 2, 2));
+      g.fill();
+    });
+    g.globalAlpha = 1;
     const screen = (v) => { const [X, Y, Z] = turn(v); return [cx + X * R, cy + Y * R, Z > 0 ? calm(Y) * fade : 0]; };
     const A = arcs.map((a) => a.map(screen));
     A.forEach((a) => a.slice(1).forEach((q, n) => line(a[n], q, "255,255,255", Math.min(a[n][2], q[2]) * 0.3)));
