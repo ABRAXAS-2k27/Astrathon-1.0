@@ -1,5 +1,9 @@
 import blackHole from "./blackHole";
 
+const INTRO_HOLD_SECONDS = 1.1;
+const INTRO_TRANSITION_SECONDS = 0.5;
+const INTRO_DURATION_SECONDS = INTRO_HOLD_SECONDS + INTRO_TRANSITION_SECONDS;
+
 // Neural celestial sphere: drawn live, so it never loops like a video. Returns a cleanup function.
 export default function heroField(canvas) {
   const g = canvas.getContext("2d");
@@ -47,7 +51,7 @@ export default function heroField(canvas) {
   if (intro && hero) { hero.style.transition = "none"; hero.style.opacity = 0; }
   const revealHero = () => {
     if (!hero) return;
-    hero.style.transition = "opacity 1.2s";
+    hero.style.transition = "opacity 0.8s";
     hero.style.opacity = 1;
   };
   let hole = intro ? blackHole(canvas) : null;
@@ -67,10 +71,10 @@ export default function heroField(canvas) {
     const b = sec?.getBoundingClientRect();
     const p = b && !still ? Math.min(1, Math.max(0, -b.top / Math.max(1, b.height - innerHeight) / 0.3)) : 0;
     t += Math.min(50, now - last || 16) / 1000; last = now;
-    if (intro && p > 0.02) t = Math.max(t, 4.4); // page moved anyway (nav link, scrollbar): go straight to Earth
+    if (intro && p > 0.02) t = Math.max(t, INTRO_DURATION_SECONDS); // page moved anyway (nav link, scrollbar): go straight to Earth
     g.clearRect(0, 0, w, h);
     if (p >= 1) { finish(); revealHero(); return; }
-    const k = intro ? Math.min(1, Math.max(0, (t - 2.4) / 2)) : 1;
+    const k = intro ? Math.min(1, Math.max(0, (t - INTRO_HOLD_SECONDS) / INTRO_TRANSITION_SECONDS)) : 1;
     const m = k * k * (3 - 2 * k); // 0 = black hole, 1 = Earth
     const fade = (1 - p) * m;
     if (hero && m > 0.8 && hero.style.opacity !== "1") revealHero();
