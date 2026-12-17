@@ -33,13 +33,13 @@ const DEFAULT_EVENTS = [
 
 /* One look per planet: hue + whether it gets a ring (Saturn style). */
 const PLANETS = [
-  { hue: 190, ring: false },
-  { hue: 32, ring: true },
-  { hue: 265, ring: false },
-  { hue: 340, ring: true },
-  { hue: 150, ring: false },
-  { hue: 55, ring: false },
-];
+  { hue: 190, secondaryHue: 220, ring: false },
+  { hue: 32, secondaryHue: 18, ring: true },
+  { hue: 265, secondaryHue: 315, ring: false },
+  { hue: 340, secondaryHue: 280, ring: true },
+  { hue: 150, secondaryHue: 185, ring: false },
+  { hue: 55, secondaryHue: 20, ring: false },
+]
 
 /* "YYYY-MM-DD" -> LOCAL date (avoids the UTC off-by-one bug). */
 const parseLocal = (s) => {
@@ -155,7 +155,7 @@ export default function MissionTimeline({ events = DEFAULT_EVENTS, sunLabel = "A
             <li
               key={`${e.date}-${e.title}`}
               className={`mt__item ${i % 2 ? "mt__item--r" : "mt__item--l"} is-${e.status}`}
-              style={{ "--hue": p.hue }}
+              style={{ "--hue": p.hue, "--secondary-hue": p.secondaryHue }}
             >
               <span className="mt__node" aria-hidden="true">
                 <span className="mt__orbit" />

@@ -60,8 +60,16 @@
 }
 .mt__planet {
   position: relative; width: 30px; height: 30px; border-radius: 50%;
-  background: radial-gradient(circle at 32% 30%, hsl(var(--hue) 95% 80%), hsl(var(--hue) 75% 45%) 55%, hsl(var(--hue) 65% 12%));
-  box-shadow: 0 0 22px hsl(var(--hue) 90% 55% / .55);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255,255,255,.95), transparent 10%),
+    radial-gradient(ellipse at 72% 68%, hsl(var(--secondary-hue) 95% 58% / .95), transparent 38%),
+    repeating-linear-gradient(18deg, transparent 0 4px, hsl(var(--hue) 90% 78% / .18) 5px 7px),
+    radial-gradient(circle at 38% 36%, hsl(var(--hue) 95% 68%), hsl(var(--hue) 82% 48%) 52%, hsl(var(--secondary-hue) 78% 18%) 100%);
+  box-shadow:
+    inset -7px -5px 10px hsl(var(--secondary-hue) 90% 12% / .75),
+    0 0 22px hsl(var(--hue) 90% 55% / .65),
+    0 0 48px hsl(var(--secondary-hue) 90% 55% / .22);
 }
 .mt__planet.has-ring::after {
   content: ""; position: absolute; left: 50%; top: 50%; width: 58px; height: 14px;

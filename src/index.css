@@ -16,6 +16,15 @@
 }
 
 @font-face {
+  font-family: "Normal Numerals";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../public/fonts/geist-mono-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0030;
+}
+
+@font-face {
 
   font-family: "Martian Mono Variable";
   font-style: normal;
@@ -82,8 +91,8 @@ select {
 @theme {
 
   --font-silkscreen: "Silkscreen", monospace;
-  --font-body: "Geist Mono Variable", monospace;
-  --font-heading: "Martian Mono Variable", monospace;
+  --font-body: "Normal Numerals", "Geist Mono Variable", monospace;
+  --font-heading: "Normal Numerals", "Martian Mono Variable", monospace;
   --font-arabic: "Noto Kufi Arabic Variable", sans-serif;
 
   /* Galactic Universe Theme - Starlight Blue and Supernova Pink */
@@ -172,6 +181,140 @@ body {
 
 @keyframes navbar-border-flow {
   to { background-position: 0 0, 220% 50%; }
+}
+
+/* Colored planet marks for the event tracks */
+.track-card {
+  --track-hue: 190;
+  --track-secondary-hue: 265;
+  --track-accent: #38bdf8;
+}
+
+.track-card-glow {
+  background:
+    radial-gradient(circle at 12% 8%, hsl(var(--track-hue) 90% 60% / .18), transparent 24%),
+    linear-gradient(135deg, hsl(var(--track-hue) 90% 55% / .08), transparent 55%, hsl(var(--track-secondary-hue) 90% 55% / .06));
+}
+
+.track-card.is-planet-lit .track-card-glow,
+.track-card:hover .track-card-glow {
+  opacity: 1;
+}
+
+.track-card:hover {
+  border-color: hsl(var(--track-hue) 85% 62% / .55);
+  box-shadow: 0 18px 50px hsl(var(--track-hue) 90% 45% / .10);
+}
+
+.track-planet {
+  position: relative;
+  display: grid;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255,255,255,.9), transparent 9%),
+    radial-gradient(ellipse at 70% 70%, hsl(var(--track-secondary-hue) 90% 58% / .9), transparent 35%),
+    repeating-linear-gradient(22deg, transparent 0 5px, hsl(var(--track-hue) 95% 82% / .16) 6px 8px),
+    radial-gradient(circle at 38% 35%, hsl(var(--track-hue) 92% 70%), hsl(var(--track-hue) 78% 48%) 54%, hsl(var(--track-secondary-hue) 75% 20%));
+  filter: saturate(.18) brightness(.62);
+  box-shadow:
+    inset -9px -7px 14px hsl(var(--track-secondary-hue) 90% 10% / .72),
+    0 0 8px hsl(var(--track-hue) 90% 58% / .18);
+  transition: transform .45s cubic-bezier(.22,1,.36,1), filter .6s ease, box-shadow .6s ease;
+}
+
+.track-planet::after {
+  content: "";
+  position: absolute;
+  width: 68px;
+  height: 18px;
+  border: 1px solid hsl(var(--track-hue) 90% 75% / .58);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+  box-shadow: 0 0 10px hsl(var(--track-hue) 90% 60% / .18);
+  pointer-events: none;
+}
+
+.track-card.is-planet-lit .track-planet,
+.track-card:hover .track-planet {
+  filter: saturate(1.12) brightness(1);
+  transform: translateY(-3px) rotate(6deg);
+  box-shadow:
+    inset -9px -7px 14px hsl(var(--track-secondary-hue) 90% 10% / .72),
+    0 0 28px hsl(var(--track-hue) 95% 60% / .82),
+    0 0 58px hsl(var(--track-secondary-hue) 90% 55% / .32);
+}
+
+.track-card--quantum .track-planet {
+  border: 1px solid hsl(var(--track-hue) 95% 82% / .45);
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255,255,255,.95), transparent 8%),
+    radial-gradient(circle at 68% 66%, hsl(var(--track-secondary-hue) 95% 64% / .95), transparent 24%),
+    repeating-linear-gradient(90deg, transparent 0 6px, hsl(var(--track-hue) 95% 82% / .28) 7px 9px),
+    radial-gradient(circle at 38% 36%, hsl(var(--track-hue) 95% 72%), hsl(var(--track-hue) 82% 48%) 52%, hsl(var(--track-secondary-hue) 78% 18%) 100%);
+}
+.track-card--quantum .track-planet::after {
+  width: 76px;
+  height: 22px;
+  border-width: 1px 1px 3px;
+  border-color: hsl(var(--track-hue) 95% 76% / .8);
+  transform: rotate(-8deg);
+  clip-path: polygon(0 45%, 100% 0, 100% 100%, 0 65%);
+}
+
+.track-card--cosmos .track-planet {
+  background:
+    radial-gradient(circle at 28% 24%, rgba(255,255,255,.9), transparent 8%),
+    radial-gradient(circle at 68% 35%, hsl(var(--track-hue) 90% 84% / .72), transparent 12%),
+    radial-gradient(circle at 38% 70%, hsl(var(--track-secondary-hue) 95% 62% / .9), transparent 18%),
+    radial-gradient(circle at 50% 45%, hsl(var(--track-hue) 80% 58%), hsl(var(--track-hue) 68% 32%) 58%, hsl(var(--track-secondary-hue) 78% 16%) 100%);
+  box-shadow:
+    inset -9px -7px 14px hsl(var(--track-secondary-hue) 90% 10% / .75),
+    0 0 10px hsl(var(--track-hue) 90% 58% / .20);
+}
+.track-card--cosmos .track-planet::after {
+  width: 72px;
+  height: 26px;
+  border: 3px double hsl(var(--track-secondary-hue) 90% 78% / .82);
+  transform: rotate(24deg);
+}
+
+.track-card--energy .track-planet {
+  background:
+    linear-gradient(165deg, transparent 36%, hsl(var(--track-hue) 95% 78% / .7) 37% 42%, transparent 43%),
+    radial-gradient(ellipse at 32% 65%, hsl(var(--track-hue) 95% 78% / .9), transparent 22%),
+    repeating-linear-gradient(0deg, transparent 0 7px, hsl(var(--track-secondary-hue) 90% 72% / .22) 8px 10px),
+    radial-gradient(circle at 38% 35%, hsl(var(--track-hue) 95% 72%), hsl(var(--track-hue) 78% 44%) 52%, hsl(var(--track-secondary-hue) 78% 18%) 100%);
+}
+.track-card--energy .track-planet::after {
+  width: 64px;
+  height: 10px;
+  border: 0;
+  border-top: 2px solid hsl(var(--track-hue) 95% 78% / .9);
+  border-bottom: 1px solid hsl(var(--track-secondary-hue) 90% 70% / .55);
+  transform: rotate(-28deg);
+  clip-path: none;
+}
+
+.track-card--open-innovation .track-planet {
+  background:
+    radial-gradient(circle at 68% 28%, hsl(var(--track-secondary-hue) 90% 72% / .95), transparent 14%),
+    radial-gradient(circle at 28% 68%, hsl(var(--track-hue) 95% 78% / .9), transparent 20%),
+    conic-gradient(from 25deg, hsl(var(--track-hue) 85% 58%), hsl(var(--track-secondary-hue) 82% 38%), hsl(var(--track-hue) 95% 70%), hsl(var(--track-hue) 75% 42%), hsl(var(--track-hue) 85% 58%));
+  box-shadow:
+    inset -8px -6px 12px hsl(var(--track-secondary-hue) 90% 12% / .72),
+    0 0 12px hsl(var(--track-hue) 90% 58% / .28);
+}
+.track-card--open-innovation .track-planet::after {
+  width: 82px;
+  height: 32px;
+  border: 2px solid hsl(var(--track-hue) 95% 76% / .72);
+  border-left-width: 7px;
+  border-right-width: 1px;
+  transform: rotate(8deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
