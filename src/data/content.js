@@ -10,7 +10,7 @@ export const heroLinks = [
 ]
 
 export const contactLinks = [
-  { label: "Instagram↗", href: socials.instagram, description: "Visit the Instagram profile of TEAM ABRAXAS (opens in a new tab)" },
+  { label: "Insta↗", href: socials.instagram, description: "Visit the Instagram profile of TEAM ABRAXAS (opens in a new tab)" },
 ]
 
 export const projectsHeading = "■ Development & Design Projects"
