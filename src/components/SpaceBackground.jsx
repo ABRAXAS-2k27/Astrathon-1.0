@@ -16,6 +16,8 @@ export default function SpaceBackground({ active = true }) {
     let currentParallaxX = 0
     let currentParallaxY = 0
     let previousFrameTime = 0
+    let worldWidth = window.innerWidth
+    let worldHeight = window.innerHeight
     const starCountForArea = area => Math.min(4200, Math.max(220, Math.round(2000 * area / (1920 * 1080))))
 
     const createStar = (x, y) => {
@@ -72,11 +74,11 @@ export default function SpaceBackground({ active = true }) {
     }
 
     const generateStars = () => {
-      const count = starCountForArea(canvas.width * canvas.height)
-      const columns = Math.ceil(Math.sqrt(count * canvas.width / canvas.height))
+      const count = starCountForArea(worldWidth * worldHeight)
+      const columns = Math.ceil(Math.sqrt(count * worldWidth / worldHeight))
       const rows = Math.ceil(count / columns)
-      const cellWidth = canvas.width / columns
-      const cellHeight = canvas.height / rows
+      const cellWidth = worldWidth / columns
+      const cellHeight = worldHeight / rows
       const nextStars = []
 
       for (let index = 0; index < count; index++) {
@@ -98,10 +100,27 @@ export default function SpaceBackground({ active = true }) {
     }
 
     const resizeCanvas = () => {
-      canvas.width = window.innerWidth
-      canvas.height = Math.max(window.innerHeight, root?.scrollHeight ?? document.documentElement.scrollHeight)
+      worldWidth = window.innerWidth
+      worldHeight = Math.max(window.innerHeight, root?.scrollHeight ?? document.documentElement.scrollHeight)
+      canvas.width = worldWidth
+      canvas.height = window.innerHeight
 
       generateStars()
+    }
+
+    const scheduleFrame = () => {
+      if (!document.hidden && !animationFrameId) {
+        animationFrameId = requestAnimationFrame(animateUltimateUniverse)
+      }
+    }
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(animationFrameId)
+        animationFrameId = 0
+        previousFrameTime = 0
+      } else {
+        scheduleFrame()
+      }
     }
 
     const updatePointerTarget = event => {
@@ -115,6 +134,7 @@ export default function SpaceBackground({ active = true }) {
     }
 
     window.addEventListener("resize", resizeCanvas)
+    document.addEventListener("visibilitychange", onVisibilityChange)
     window.addEventListener("pointermove", updatePointerTarget, { passive: true })
     window.addEventListener("pointerleave", resetPointerTarget)
     const resizeObserver = new ResizeObserver(resizeCanvas)
@@ -122,7 +142,7 @@ export default function SpaceBackground({ active = true }) {
     resizeCanvas()
 
     // 2. Cosmic Comets
-    const comets = Array.from({ length: 2 }, () => ({ x: Math.random() * (canvas.width * 0.3), y: -50, vx: Math.random() * 2 + 3, vy: Math.random() * 2 + 2, length: 100 }))
+    const comets = Array.from({ length: 2 }, () => ({ x: Math.random() * (worldWidth * 0.3), y: -50, vx: Math.random() * 2 + 3, vy: Math.random() * 2 + 2, length: 100 }))
 
     
 
@@ -142,6 +162,7 @@ export default function SpaceBackground({ active = true }) {
     const separationRadius = 35
 
     const animateUltimateUniverse = time => {
+      animationFrameId = 0
       const deltaSeconds = previousFrameTime
         ? Math.min((time - previousFrameTime) / 1000, 0.05)
         : 1 / 60
@@ -153,12 +174,17 @@ export default function SpaceBackground({ active = true }) {
 
       ctx.fillStyle = "#030308"
       ctx.fillRect(0, 0, canvas.width, canvas.height)
+      const scrollY = window.scrollY
+      const visibleTop = scrollY
+      const visibleBottom = scrollY + canvas.height
+      ctx.save()
+      ctx.translate(0, -scrollY)
 
-      const centerX = canvas.width / 2
-      const centerY = canvas.height / 2
+      const centerX = worldWidth / 2
+      const centerY = worldHeight / 2
 
-      const collisionSystemX = canvas.width * 0.82
-      const collisionSystemY = canvas.height * 0.25
+      const collisionSystemX = worldWidth * 0.82
+      const collisionSystemY = worldHeight * 0.25
 
       binaryAngle += binarySpeed
 
@@ -170,12 +196,15 @@ export default function SpaceBackground({ active = true }) {
 
       // ---- 1. DRAW NEBULA DUST ----
       nebulae.forEach(neb => {
-        let grad = ctx.createRadialGradient(canvas.width * neb.x, canvas.height * neb.y, 10, canvas.width * neb.x, canvas.height * neb.y, neb.r)
+        const nebulaX = worldWidth * neb.x
+        const nebulaY = worldHeight * neb.y
+        if (nebulaY + neb.r < visibleTop || nebulaY - neb.r > visibleBottom) return
+        let grad = ctx.createRadialGradient(nebulaX, nebulaY, 10, nebulaX, nebulaY, neb.r)
         grad.addColorStop(0, neb.color)
         grad.addColorStop(1, "rgba(0,0,0,0)")
         ctx.fillStyle = grad
         ctx.beginPath()
-        ctx.arc(canvas.width * neb.x, canvas.height * neb.y, neb.r, 0, Math.PI * 2)
+        ctx.arc(nebulaX, nebulaY, neb.r, 0, Math.PI * 2)
         ctx.fill()
       })
 
@@ -205,23 +234,24 @@ export default function SpaceBackground({ active = true }) {
         star.y += (star.velocityY + Math.sin(star.driftPhase) * star.driftWobble) * deltaSeconds * movementScale
 
         if (dist1 < 8 || dist2 < 8) {
-          star.x = Math.random() * canvas.width
+          star.x = Math.random() * worldWidth
           star.y = 0
         }
 
-        if (star.x < -star.radius) star.x += canvas.width + star.radius * 2
-        else if (star.x > canvas.width + star.radius) star.x -= canvas.width + star.radius * 2
-        if (star.y < -star.radius) star.y += canvas.height + star.radius * 2
-        else if (star.y > canvas.height + star.radius) star.y -= canvas.height + star.radius * 2
+        if (star.x < -star.radius) star.x += worldWidth + star.radius * 2
+        else if (star.x > worldWidth + star.radius) star.x -= worldWidth + star.radius * 2
+        if (star.y < -star.radius) star.y += worldHeight + star.radius * 2
+        else if (star.y > worldHeight + star.radius) star.y -= worldHeight + star.radius * 2
 
         star.twinklePhase += star.twinkleSpeed
         const liveOpacity = star.opacity + Math.sin(star.twinklePhase) * star.twinkleAmplitude
         let drawX = star.x + currentParallaxX * star.parallaxStrength
         let drawY = star.y + currentParallaxY * star.parallaxStrength
-        if (drawX < 0) drawX += canvas.width
-        else if (drawX > canvas.width) drawX -= canvas.width
-        if (drawY < 0) drawY += canvas.height
-        else if (drawY > canvas.height) drawY -= canvas.height
+        if (drawX < 0) drawX += worldWidth
+        else if (drawX > worldWidth) drawX -= worldWidth
+        if (drawY < 0) drawY += worldHeight
+        else if (drawY > worldHeight) drawY -= worldHeight
+        if (drawY + star.radius < visibleTop || drawY - star.radius > visibleBottom) return
 
         ctx.beginPath()
         ctx.arc(drawX, drawY, star.radius, 0, Math.PI * 2)
@@ -244,13 +274,14 @@ export default function SpaceBackground({ active = true }) {
         c.x += c.vx
         c.y += c.vy
 
-        if (c.x > canvas.width || c.y > canvas.height || c.x < -60 || c.y < -60) {
-          c.x = Math.random() * (canvas.width * 0.3)
+        if (c.x > worldWidth || c.y > worldHeight || c.x < -60 || c.y < -60) {
+          c.x = Math.random() * (worldWidth * 0.3)
           c.y = -40
           c.vx = Math.random() * 2 + 3
           c.vy = Math.random() * 2 + 1.5
         }
 
+        if (c.y + c.vy * 15 < visibleTop || c.y - c.vy * 15 > visibleBottom) return
         let tailGlow = ctx.createLinearGradient(c.x, c.y, c.x - c.vx * 15, c.y - c.vy * 15)
         tailGlow.addColorStop(0, "rgba(0, 210, 255, 0.45)")
         tailGlow.addColorStop(1, "rgba(255, 0, 127, 0)")
@@ -287,8 +318,10 @@ export default function SpaceBackground({ active = true }) {
         ctx.restore()
       }
 
-      drawBlackHoleNode(bh1X, bh1Y, 1)
-      drawBlackHoleNode(bh2X, bh2Y, -1)
+      if (collisionSystemY + separationRadius + 40 >= visibleTop && collisionSystemY - separationRadius - 40 <= visibleBottom) {
+        drawBlackHoleNode(bh1X, bh1Y, 1)
+        drawBlackHoleNode(bh2X, bh2Y, -1)
+      }
 
 
      
@@ -298,6 +331,7 @@ export default function SpaceBackground({ active = true }) {
         ast.angle += ast.speed
         const astX = centerX + Math.cos(ast.angle) * ast.radius
         const astY = centerY + Math.sin(ast.angle) * ast.radius
+        if (astY + ast.size < visibleTop || astY - ast.size > visibleBottom) return
 
         ctx.beginPath()
         ctx.arc(astX, astY, ast.size, 0, Math.PI * 2)
@@ -307,13 +341,15 @@ export default function SpaceBackground({ active = true }) {
 
      
 
-      animationFrameId = requestAnimationFrame(animateUltimateUniverse)
+      ctx.restore()
+      scheduleFrame()
     }
 
-    animateUltimateUniverse()
+    scheduleFrame()
 
     return () => {
       window.removeEventListener("resize", resizeCanvas)
+      document.removeEventListener("visibilitychange", onVisibilityChange)
       window.removeEventListener("pointermove", updatePointerTarget)
       window.removeEventListener("pointerleave", resetPointerTarget)
       resizeObserver.disconnect()
@@ -321,5 +357,5 @@ export default function SpaceBackground({ active = true }) {
     }
   }, [])
 
-  return <canvas ref={canvasRef} className="absolute top-0 left-0 block w-full pointer-events-none z-0" />
+  return <canvas ref={canvasRef} className="fixed inset-0 block h-screen w-full pointer-events-none z-0" />
 }

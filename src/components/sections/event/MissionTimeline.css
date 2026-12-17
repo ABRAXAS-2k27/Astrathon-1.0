@@ -103,6 +103,11 @@
 .mt__desc { margin: 0 0 14px; font-size: 14px; line-height: 1.65; color: var(--mt-muted); }
 .mt__status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--mt-muted); }
 .mt__status i { width: 7px; height: 7px; border-radius: 50%; background: var(--mt-muted); }
+.mt.is-offscreen .mt__sun-core,
+.mt.is-offscreen .mt__orbit,
+.mt.is-offscreen .is-current .mt__planet,
+.mt.is-offscreen .is-current .mt__status i,
+.mt.is-offscreen .mt__node::after { animation-play-state: paused; }
 .is-past .mt__status { color: hsl(var(--hue) 80% 70%); }
 .is-past .mt__status i { background: hsl(var(--hue) 85% 65%); box-shadow: 0 0 8px hsl(var(--hue) 90% 60%); }
 .is-current .mt__status { color: #fff; }

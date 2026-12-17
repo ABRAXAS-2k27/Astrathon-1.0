@@ -76,8 +76,10 @@ export default function MissionTimeline({ events = DEFAULT_EVENTS, sunLabel = "A
     const el = rootRef.current;
     if (!el) return undefined;
     let raf = 0;
+    let tracking = false;
     const update = () => {
       raf = 0;
+      if (!tracking) return;
       const r = el.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (window.innerHeight * 0.55 - r.top) / Math.max(r.height, 1)));
       el.style.setProperty("--p", p.toFixed(4));
@@ -90,18 +92,43 @@ export default function MissionTimeline({ events = DEFAULT_EVENTS, sunLabel = "A
         item.dataset.lit = nr.top + nr.height / 2 <= headY ? "1" : "0";
       });
     };
-    el.classList.add("is-tracking");
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    const startTracking = () => {
+      if (tracking) return;
+      tracking = true;
+      el.classList.remove("is-offscreen");
+      el.classList.add("is-tracking");
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      update();
+    };
+    const stopTracking = () => {
+      if (!tracking) return;
+      tracking = false;
+      el.classList.add("is-offscreen");
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+    el.classList.add("is-offscreen");
+    const observer = "IntersectionObserver" in window
+      ? new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) startTracking();
+          else stopTracking();
+        })
+      : null;
+    observer?.observe(el);
+    if (!observer) startTracking();
     return () => {
       if (raf) cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      observer?.disconnect();
       el.classList.remove("is-tracking");
+      el.classList.remove("is-offscreen");
     };
   }, [items]);
 
