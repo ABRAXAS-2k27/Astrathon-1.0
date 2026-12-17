@@ -8,7 +8,8 @@ const MIN_DIRECTION_STEP_PX = 2.8
 const FAST_STEP_PX = 7
 const TURN_SNAP_RAD = 0.6
 const IDLE_ACCUM_RESET_MS = 90
-const OMEGA_RAD_PER_SEC = 24
+const OMEGA_RAD_PER_SEC = 36
+const CURSOR_CLEAR_RADIUS = 40
 const INTERACTIVE_SELECTOR =
   "a, button, summary, select, input, textarea, [role='button'], [role='link'], [tabindex]:not([tabindex='-1'])"
 
@@ -65,7 +66,7 @@ function updateDirectionFromDelta(state, sdx, sdy, snapImmediate = false) {
     if (accumDist >= FAST_STEP_PX || Math.abs(angleDiff) >= TURN_SNAP_RAD) {
       state.targetAngle = rawAngle
     } else {
-      state.targetAngle = normalizeAngle(state.targetAngle + angleDiff * 0.55)
+      state.targetAngle = normalizeAngle(state.targetAngle + angleDiff * 0.8)
     }
   }
 
@@ -246,6 +247,9 @@ export default function CustomCursor({ active }) {
     width: 0,
     height: 0,
     dpr: 1,
+    drawnX: 0,
+    drawnY: 0,
+    hasDrawn: false,
   })
 
   // Passively capture pointer position prior to activation so the ship appears
@@ -303,6 +307,24 @@ export default function CustomCursor({ active }) {
     const assets = createShipAssets(ctx)
     const rootEl = document.documentElement
 
+    const clearLastShip = () => {
+      if (!state.hasDrawn) return
+      ctx.clearRect(
+        state.drawnX - CURSOR_CLEAR_RADIUS,
+        state.drawnY - CURSOR_CLEAR_RADIUS,
+        CURSOR_CLEAR_RADIUS * 2,
+        CURSOR_CLEAR_RADIUS * 2,
+      )
+      state.hasDrawn = false
+    }
+
+    const drawCurrentShip = () => {
+      drawShip(ctx, state, assets)
+      state.drawnX = state.x
+      state.drawnY = state.y
+      state.hasDrawn = true
+    }
+
     const stopLoop = () => {
       if (state.frameId) {
         cancelAnimationFrame(state.frameId)
@@ -335,8 +357,9 @@ export default function CustomCursor({ active }) {
 
       ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0)
       ctx.clearRect(0, 0, state.width, state.height)
+      state.hasDrawn = false
       if (state.visible && !state.isTouchMode) {
-        drawShip(ctx, state, assets)
+        drawCurrentShip()
       }
     }
 
@@ -345,6 +368,7 @@ export default function CustomCursor({ active }) {
       const dt = Math.min(Math.max(rawDt, 0.001), 0.05)
       state.lastFrameTime = now
 
+      clearLastShip()
       state.x = state.targetX
       state.y = state.targetY
 
@@ -376,9 +400,8 @@ export default function CustomCursor({ active }) {
         state.angVel = 0
       }
 
-      ctx.clearRect(0, 0, state.width, state.height)
       if (state.visible && !state.isTouchMode) {
-        drawShip(ctx, state, assets)
+        drawCurrentShip()
       }
 
       const needsMoreFrames =
@@ -408,7 +431,7 @@ export default function CustomCursor({ active }) {
       state.thrust = 0
       state.angVel = 0
       stopLoop()
-      ctx.clearRect(0, 0, state.width, state.height)
+      clearLastShip()
       setRootCursorHidden(false)
     }
 
@@ -507,7 +530,7 @@ export default function CustomCursor({ active }) {
     if (state.hasPointer && !state.isTouchMode && !document.hidden) {
       state.visible = true
       setRootCursorHidden(true)
-      drawShip(ctx, state, assets)
+      drawCurrentShip()
     } else {
       setRootCursorHidden(false)
     }
