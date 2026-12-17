@@ -107,7 +107,7 @@ export default function OrbitalAscent({
       { sp: 0.35, sz: 1.1, al: 0.75, stars: mk(90) },
       { sp: 0.8, sz: 1.7, al: 0.95, stars: mk(45) },
     ];
-    let w = 0, h = 0, raf = 0, visible = true, lastP = state.current.p;
+    let w = 0, h = 0, raf = 0, visible = !("IntersectionObserver" in window), lastP = state.current.p;
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = canvas.clientWidth; h = canvas.clientHeight;
@@ -117,11 +117,21 @@ export default function OrbitalAscent({
     };
     resize();
     window.addEventListener("resize", resize);
-    const io = "IntersectionObserver" in window ? new IntersectionObserver(([e]) => { visible = e.isIntersecting; }) : null;
+    const scheduleFrame = () => {
+      if (visible && !document.hidden && !raf) raf = requestAnimationFrame(frame);
+    };
+    const io = "IntersectionObserver" in window ? new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) scheduleFrame();
+      else {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    }) : null;
     io?.observe(canvas);
     const frame = (now) => {
-      raf = requestAnimationFrame(frame);
-      if (!visible) return;
+      raf = 0;
+      if (!visible || document.hidden) return;
       const s = state.current;
       s.v = s.v * 0.88 + Math.abs(s.p - lastP) * 12; // smoothed scroll speed
       lastP = s.p;
@@ -142,9 +152,24 @@ export default function OrbitalAscent({
           }
         }
       }
+      scheduleFrame();
     };
-    raf = requestAnimationFrame(frame);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); io?.disconnect(); };
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      } else {
+        scheduleFrame();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    scheduleFrame();
+    return () => {
+      cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("resize", resize);
+      io?.disconnect();
+    };
   }, []);
 
   /* procedural night-side city lights, drawn once */

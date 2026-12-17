@@ -39,7 +39,7 @@ export default function heroField(canvas) {
   // radius, tilt, roll, speed, colour, label
   const orbits = [[1.35, 1.25, -0.3, 0.23, "255,255,255", "ψ(x,t)"], [1.6, 1.4, 0.38, -0.17, "255,255,255", "∇·E = ρ/ε₀"], [1.9, 1.15, 0.08, 0.11, "255,255,255", "E = mc²"]];
   const mouse = { x: -999, y: -999, tx: 0, ty: 0 };
-  let raf = 0, w = 0, h = 0, t = 0, last = 0;
+  let raf = 0, w = 0, h = 0, t = 0, last = 0, visible = !("IntersectionObserver" in window);
   // intro: black hole -> Earth. Skipped with reduced motion or when reloading further down the page.
   const sec0 = canvas.closest(".oa");
   const intro = !still && !(sec0 && sec0.getBoundingClientRect().top < -40);
@@ -56,7 +56,8 @@ export default function heroField(canvas) {
   const finish = () => { hole?.remove(); hole = null; lock(false); };
 
   const draw = (now) => {
-    if (!still) raf = requestAnimationFrame(draw);
+    raf = 0;
+    if (!still && (!visible || document.hidden)) return;
     const sec = canvas.closest(".oa");
     const b = sec?.getBoundingClientRect();
     const p = b && !still ? Math.min(1, Math.max(0, -b.top / Math.max(1, b.height - innerHeight) / 0.3)) : 0;
@@ -68,6 +69,12 @@ export default function heroField(canvas) {
     const m = k * k * (3 - 2 * k); // 0 = black hole, 1 = Earth
     const fade = (1 - p) * m;
     if (hero && m > 0.8) hero.style.opacity = 1;
+    if (m === 0) {
+      const introRadius = Math.min(w, h) * 0.34 * (1 + p * 1.6) * 0.38;
+      if (hole) hole.draw(w / 2, h * 0.45, introRadius, t, Math.min(1, t / 0.8));
+      scheduleFrame();
+      return;
+    }
     const R = Math.min(w, h) * 0.34 * (1 + p * 1.6) * (0.38 + 0.62 * m), cx = w / 2, cy = h * 0.45;
     const ay = -1.35 + t * 0.07 + mouse.tx * 0.6, ax = -0.35 + mouse.ty * 0.4; // starts over India
     const turn = ([x, y, z]) => {
@@ -128,13 +135,35 @@ export default function heroField(canvas) {
       if (m < 1) hole.draw(cx, cy, (R / (0.38 + 0.62 * m)) * 0.38 * Math.pow(14, m), t, Math.min(1, t / 0.8) * Math.min(1, (1 - m) / 0.4)); // dive into the hole
       else finish();
     }
+    scheduleFrame();
   };
+  const scheduleFrame = () => {
+    if (!still && visible && !document.hidden && !raf) raf = requestAnimationFrame(draw);
+  };
+  const stopFrame = () => {
+    cancelAnimationFrame(raf);
+    raf = 0;
+  };
+  const updateActivity = () => {
+    if (!sec0) return;
+    const progress = Math.min(1, Math.max(0, -sec0.getBoundingClientRect().top / Math.max(1, sec0.getBoundingClientRect().height - innerHeight) / 0.3));
+    if (progress < 1) scheduleFrame();
+    else stopFrame();
+  };
+  const observer = "IntersectionObserver" in window
+    ? new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) updateActivity();
+        else stopFrame();
+      })
+    : null;
   const size = () => {
     const d = Math.min(devicePixelRatio || 1, 2);
     w = canvas.clientWidth; h = canvas.clientHeight;
     canvas.width = w * d; canvas.height = h * d;
     g.setTransform(d, 0, 0, d, 0, 0);
     if (still) draw(0);
+    else scheduleFrame();
   };
   const move = (e) => {
     const b = canvas.getBoundingClientRect();
@@ -143,6 +172,22 @@ export default function heroField(canvas) {
   };
   size();
   addEventListener("resize", size);
-  if (!still) { addEventListener("pointermove", move); raf = requestAnimationFrame(draw); }
-  return () => { finish(); cancelAnimationFrame(raf); removeEventListener("resize", size); removeEventListener("pointermove", move); };
+  const onScroll = () => updateActivity();
+  const onVisibilityChange = () => {
+    if (document.hidden) stopFrame();
+    else updateActivity();
+  };
+  observer?.observe(canvas.parentElement);
+  addEventListener("scroll", onScroll, { passive: true });
+  document.addEventListener("visibilitychange", onVisibilityChange);
+  if (!still) { addEventListener("pointermove", move); updateActivity(); }
+  return () => {
+    finish();
+    stopFrame();
+    observer?.disconnect();
+    removeEventListener("resize", size);
+    removeEventListener("scroll", onScroll);
+    removeEventListener("pointermove", move);
+    document.removeEventListener("visibilitychange", onVisibilityChange);
+  };
 }
