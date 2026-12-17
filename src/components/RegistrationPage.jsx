@@ -39,7 +39,7 @@ export default function RegistrationPage() {
   }, [])
 
   return (
-    <main className="relative z-10 max-h-screen px-4 pb-4 pt-6 sm:px-8 sm:pt-8">
+    <main className="relative z-10 min-h-screen px-4 pb-4 pt-6 sm:px-8 sm:pt-8">
       <div className="mx-auto max-w-6xl">
         <header className="flex items-center justify-between border-b border-white/10 pb-5">
           <Link to="/" className="font-heading text-xs font-black uppercase tracking-[0.18em] text-white sm:text-sm">
@@ -177,11 +177,13 @@ export default function RegistrationPage() {
                 type="submit"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-starlight-blue px-5 font-heading text-xs font-bold uppercase tracking-wider text-space-black transition-colors hover:bg-white"
               >
-                Review my details <ArrowRight className="h-4 w-4" />
+                submit <ArrowRight className="h-4 w-4" />
               </button>
-              <p className="inline-flex min-h-5 items-center gap-2 text-xs text-white/50" aria-live="polite">
-                {previewed && <><Check className="h-4 w-4 text-starlight-blue" /> Preview complete. Nothing was saved or sent.</>}
-              </p>
+              {previewed && (
+                <p className="inline-flex min-h-5 items-center gap-2 text-xs text-white/50" aria-live="polite">
+                  <Check className="h-4 w-4 text-starlight-blue" /> Preview complete. Nothing was saved or sent.
+                </p>
+              )}
             </div>
           </form>
         </div>
