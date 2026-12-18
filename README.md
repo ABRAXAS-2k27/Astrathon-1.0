@@ -2,7 +2,7 @@
 
 Astrathon is the official hackathon website for **ABRAXAS 2K27**. It provides an event-focused, space-themed interface built for participants, visitors, and organizers.
 
-## Tech Stack
+### Tech Stack
 
 - React and React Router
 - Vite
